@@ -1,2 +1,59 @@
-# tag-online
+# Tag Online
+
 It's Tag, Online!
+
+A multiplayer platforming game inspired by the original [Tag](https://www.weloplay.com/) game by WeLoPlay. Players compete in a platform-based arena, passing the role of "IT" by tagging one another while avoiding being the player holding IT when time runs out.
+
+The project is being developed in **Godot 4.8**, with the goal of supporting local multiplayer and eventually online cross-platform play.
+
+## Gameplay (target design)
+
+- Supports 2–4 players.
+- One player starts each round as IT.
+- Touch another player to transfer IT.
+- Players can jump and navigate a multi-level arena.
+- Bounce pads launch players into the air.
+- Paired teleporters move players between predefined locations.
+- The player who is IT when the match timer expires loses.
+
+## Controls
+
+Each player has independent keyboard controls.
+
+| Player | Move Left | Move Right | Jump |
+|---|---|---|---|
+| Player 1 | A | D | W |
+| Player 2 | ← | → | ↑ |
+| Player 3 | J | L | I |
+| Player 4 | F | H | T |
+
+## Current Features
+
+- Player movement and animations.
+- Four playable character colors.
+- Multiplayer player spawning.
+- IT indicator and tag transfer system.
+- Pairwise overlap protection to prevent repeated tagging between the same two players while they remain in contact.
+- Bounce pads with physical side collisions.
+- Paired teleporters with temporary player transitions and cooldown-based respawning.
+
+## Planned Features
+
+- Match setup screen with player count, timer, and arena selection.
+- Countdown and match timer.
+- Round-end screen and rematch functionality.
+- Three themed arenas: grassy, winter, and Egypt.
+- Improved movement and gameplay effects.
+- Sound effects and additional visual polish.
+- Android touchscreen controls.
+- Online multiplayer with PC and Android support.
+
+## Assets and Credits
+
+Character assets by [Kenney](https://kenney.nl/). Kenney's assets are released under the CC0 license.
+
+## Development
+
+This project is built with [Godot Engine](https://godotengine.org/).
+
+The game is currently in development. Features listed under **Planned Features** are not yet implemented.

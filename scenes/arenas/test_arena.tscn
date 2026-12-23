@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dclgsvf3oxb1q"]
+
+[ext_resource type="Script" uid="uid://clvry0mlpaef6" path="res://scripts/arenas/arena_controller.gd" id="1_v5b8t"]
+[ext_resource type="PackedScene" uid="uid://dqfu5fnemomgk" path="res://scenes/arenas/bounce_pad.tscn" id="2_38qi8"]
+[ext_resource type="Script" uid="uid://he4o4b77cpf7" path="res://scripts/arenas/teleporter_manager.gd" id="2_fjsh2"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dpjl0"]
+distance = -14.0
+
+[node name="TestArena" type="Node2D" unique_id=241507141]
+
+[node name="ArenaController" type="Node" parent="." unique_id=2071799735]
+script = ExtResource("1_v5b8t")
+player_count = 4
+
+[node name="TeleporterManager" type="Node" parent="." unique_id=1768474937 node_paths=PackedStringArray("teleporter_locations")]
+script = ExtResource("2_fjsh2")
+teleporter_locations = [NodePath("../TeleporterLocations/Location1"), NodePath("../TeleporterLocations/Location2"), NodePath("../TeleporterLocations/Location3")]
+
+[node name="TeleporterLocations" type="Node2D" parent="." unique_id=1680749002]
+
+[node name="Location1" type="Node2D" parent="TeleporterLocations" unique_id=104000923]
+
+[node name="PortalA" type="Marker2D" parent="TeleporterLocations/Location1" unique_id=568724686]
+position = Vector2(126, 378)
+
+[node name="PortalB" type="Marker2D" parent="TeleporterLocations/Location1" unique_id=247652497]
+position = Vector2(-230, 114)
+
+[node name="Location2" type="Node2D" parent="TeleporterLocations" unique_id=1417208605]
+
+[node name="PortalA" type="Marker2D" parent="TeleporterLocations/Location2" unique_id=1523065767]
+position = Vector2(-793, 295)
+
+[node name="PortalB" type="Marker2D" parent="TeleporterLocations/Location2" unique_id=1375219752]
+
+[node name="Location3" type="Node2D" parent="TeleporterLocations" unique_id=864900142]
+
+[node name="PortalA" type="Marker2D" parent="TeleporterLocations/Location3" unique_id=1749576325]
+position = Vector2(754, 359)
+
+[node name="PortalB" type="Marker2D" parent="TeleporterLocations/Location3" unique_id=313404634]
+position = Vector2(417, 273)
+
+[node name="Players" type="Node2D" parent="." unique_id=215388301]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=156425645]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=372487538]
+position = Vector2(0, 389)
+shape = SubResource("WorldBoundaryShape2D_dpjl0")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1747211578]
+
+[node name="BouncePad" parent="." unique_id=1581290900 instance=ExtResource("2_38qi8")]
+position = Vector2(-243, 401)

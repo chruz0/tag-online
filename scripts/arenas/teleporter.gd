@@ -24,7 +24,7 @@ func _ready() -> void:
 
 func _on_portal_body_entered(
 	body: Node2D,
-	entrance: Area2D,
+	_entrance: Area2D,
 	destination: Area2D
 ) -> void:
 

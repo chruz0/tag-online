@@ -36,14 +36,21 @@ Each player has independent keyboard controls.
 - Pairwise overlap protection to prevent repeated tagging between the same two players while they remain in contact.
 - Bounce pads with physical side collisions.
 - Paired teleporters with temporary player transitions and cooldown-based respawning.
+- Match lifecycle management with waiting, countdown, playing, and finished states.
+- Pre-match countdown and live match timer.
+- Round-end screen identifying the losing player.
+- Rematch functionality that reloads the arena and starts a fresh match.
 
 ## Planned Features
 
-- Match setup screen with player count, timer, and arena selection.
-- Countdown and match timer.
-- Round-end screen and rematch functionality.
+- Main menu with options to create a lobby, join a lobby, or play locally.
+- Local match setup with player count, map selection, and game settings.
+- Private online lobbies with shareable join codes, player readiness, and host-controlled settings.
+- Local-online multiplayer, allowing multiple players on one device to join an online lobby.
+- Flexible control selection for a solo player on an online device.
+- Friends list and direct lobby invitations.
 - Three themed arenas: grassy, winter, and Egypt.
-- Improved movement and gameplay effects.
+- Optional buffs, improved movement, and additional gameplay effects.
 - Sound effects and additional visual polish.
 - Android touchscreen controls.
 - Online multiplayer with PC and Android support.

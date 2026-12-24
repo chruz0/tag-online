@@ -21,6 +21,7 @@ var gravity: float = ProjectSettings.get_setting(
 	"physics/2d/default_gravity"
 )
 
+var can_control: bool = true
 
 func _ready() -> void:
 	setup_animations()
@@ -71,11 +72,17 @@ func setup_animations() -> void:
 	animated_sprite.sprite_frames = frames
 	animated_sprite.play("idle")
 
-
 func _physics_process(delta: float) -> void:
-	# Apply gravity.
+	# Gravity continues even when player control is disabled.
 	if not is_on_floor():
 		velocity.y += gravity * delta
+
+	# Freeze horizontal movement and ignore input during countdown.
+	if not can_control:
+		velocity.x = 0.0
+		move_and_slide()
+		update_animation(0.0)
+		return
 
 	# Get player-specific input actions.
 	var suffix := str(player_index + 1)
@@ -100,7 +107,6 @@ func _physics_process(delta: float) -> void:
 
 	# Update animation after movement and collision detection.
 	update_animation(direction)
-
 
 func update_animation(direction: float) -> void:
 	if not is_on_floor():

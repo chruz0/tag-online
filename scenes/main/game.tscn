@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://borx7i37217m4"]
+
+[ext_resource type="Script" uid="uid://cjjpdbr3f5u7g" path="res://scripts/game_manager.gd" id="1_e64el"]
+[ext_resource type="PackedScene" uid="uid://boabolfsfum7s" path="res://scenes/ui/match_hud.tscn" id="2_ma5rq"]
+
+[node name="Game" type="Node2D" unique_id=910799498]
+
+[node name="GameManager" type="Node" parent="." unique_id=121307981]
+script = ExtResource("1_e64el")
+
+[node name="MatchTimer" type="Timer" parent="GameManager" unique_id=1680180216]
+wait_time = 120.0
+one_shot = true
+
+[node name="ArenaContainer" type="Node2D" parent="." unique_id=1719087987]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=821384450]
+
+[node name="MatchHUD" parent="CanvasLayer" unique_id=1003061282 instance=ExtResource("2_ma5rq")]

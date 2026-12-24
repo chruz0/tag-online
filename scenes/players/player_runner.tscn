@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://baaxhohkyvlua" path="res://scripts/players/player_runner.gd" id="1_m85si"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_svej3"]
+animations = []
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i8ury"]
 radius = 34.0
 height = 104.0
@@ -15,7 +18,8 @@ player_index = 3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=924685384]
 position = Vector2(0, -65)
-animation = &"idle"
+sprite_frames = SubResource("SpriteFrames_svej3")
+animation = &""
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1956773926]
 position = Vector2(0, -52)

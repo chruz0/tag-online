@@ -15,12 +15,15 @@ var fixed_location_index: int = 0
 @export_range(1.0, 60.0, 0.5)
 var respawn_cooldown: float = 8.0
 
+@export var enabled: bool = true
+
 var active_teleporter: TeleporterPair = null
 var is_cooling_down: bool = false
 
 
 func _ready() -> void:
-	spawn_teleporter()
+	if enabled:
+		spawn_teleporter()
 
 
 func spawn_teleporter() -> void:
@@ -84,3 +87,9 @@ func start_respawn_cooldown() -> void:
 	is_cooling_down = false
 
 	spawn_teleporter()
+
+func set_enabled(value: bool) -> void:
+	enabled = value
+
+	if enabled and active_teleporter == null and not is_cooling_down:
+		spawn_teleporter()

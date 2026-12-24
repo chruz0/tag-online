@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://boabolfsfum7s"]
+
+[ext_resource type="Script" uid="uid://bfpc1th2mrgy4" path="res://scripts/ui/match_hud.gd" id="1_khiuf"]
+
+[node name="MatchHUD" type="Control" unique_id=1003061282]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_khiuf")
+
+[node name="CountdownLabel" type="Label" parent="." unique_id=988275710]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -44.0
+offset_right = 20.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 128
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="." unique_id=60706570]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 15)
+theme_override_font_sizes/font_size = 64
+text = "120"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RoundEndPanel" type="PanelContainer" parent="." unique_id=285584070]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -225.0
+offset_right = 400.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RoundEndPanel" unique_id=506563051]
+layout_mode = 2
+alignment = 1
+
+[node name="ResultLabel" type="Label" parent="RoundEndPanel/VBoxContainer" unique_id=476517690]
+layout_mode = 2
+theme_override_font_sizes/font_size = 128
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RematchButton" type="Button" parent="RoundEndPanel/VBoxContainer" unique_id=211348609]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "REMATCH"

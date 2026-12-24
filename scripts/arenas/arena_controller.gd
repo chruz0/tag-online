@@ -1,4 +1,3 @@
-
 extends Node
 
 const PLAYER_SCENE: PackedScene = preload(
@@ -13,6 +12,8 @@ const PLAYER_SCENE: PackedScene = preload(
 	600.0,
 	100.0
 )
+
+@export var players_start_controlled: bool = true
 
 @onready var players_container: Node2D = get_node("../Players")
 
@@ -33,6 +34,7 @@ func spawn_players() -> void:
 
 		# Assign index before adding the player to the scene.
 		player.player_index = i
+		player.can_control = players_start_controlled
 
 		players_container.add_child(player)
 

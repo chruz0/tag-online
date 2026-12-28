@@ -1,29 +1,36 @@
 [gd_scene format=3 uid="uid://dvits6exujh7i"]
 
 [ext_resource type="Script" uid="uid://cfp8wkcryyt4h" path="res://scripts/arenas/teleporter.gd" id="1_e66ut"]
+[ext_resource type="Texture2D" uid="uid://cgws0qeb6k3qd" path="res://assets/tag/shared-0-sheet1.png" id="2_kpu6c"]
+[ext_resource type="Script" uid="uid://ng08q2t1y7ml" path="res://scripts/arenas/teleporter_rotation.gd" id="3_ddnx5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jl4t1"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e66ut"]
+size = Vector2(298, 314)
 
 [node name="Teleporter" type="Node2D" unique_id=2092389190]
+scale = Vector2(0.25, 0.25)
 script = ExtResource("1_e66ut")
 
 [node name="PortalA" type="Area2D" parent="." unique_id=111046338]
 collision_layer = 32768
 
+[node name="Sprite2D" type="Sprite2D" parent="PortalA" unique_id=307665772]
+texture = ExtResource("2_kpu6c")
+region_enabled = true
+region_rect = Rect2(0, 1410, 512, 510)
+script = ExtResource("3_ddnx5")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PortalA" unique_id=1126625353]
 shape = SubResource("RectangleShape2D_jl4t1")
 
-[node name="Polygon2D" type="Polygon2D" parent="PortalA" unique_id=183543524]
-polygon = PackedVector2Array(-7, -10, -10, -7, -3, 0, -10, 7, -7, 10, 0, 3, 6, 10, 10, 7, 3, 1, 10, -4, 8, -10, 0, -3, -6, -10)
-
 [node name="PortalB" type="Area2D" parent="." unique_id=1483570254]
-position = Vector2(29, 0)
 collision_layer = 32768
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PortalB" unique_id=1146769112]
-shape = SubResource("RectangleShape2D_e66ut")
+[node name="Sprite2D2" type="Sprite2D" parent="PortalB" unique_id=179808831]
+texture = ExtResource("2_kpu6c")
+region_enabled = true
+region_rect = Rect2(0, 1410, 512, 510)
+script = ExtResource("3_ddnx5")
 
-[node name="Polygon2D" type="Polygon2D" parent="PortalB" unique_id=2061362029]
-polygon = PackedVector2Array(-10, 0, 0, -10, 10, 0, 0, 10)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PortalB" unique_id=1146769112]
+shape = SubResource("RectangleShape2D_jl4t1")

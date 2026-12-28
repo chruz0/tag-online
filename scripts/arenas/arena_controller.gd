@@ -9,7 +9,7 @@ const PLAYER_SCENE: PackedScene = preload(
 @export var spawn_area: Rect2 = Rect2(
 	-300.0,
 	-180.0,
-	600.0,
+	2000.0,
 	100.0
 )
 

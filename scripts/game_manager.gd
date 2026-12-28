@@ -27,7 +27,7 @@ const TEST_ARENA: PackedScene = preload(
 	"120 seconds:120",
 	"180 seconds:180"
 )
-var match_duration: int = 10
+var match_duration: int = 120
 
 @export_range(1, 10, 1) var countdown_duration: int = 3
 
@@ -62,7 +62,7 @@ func load_arena() -> void:
 	var teleporter := arena.get_node("TeleporterManager")
 	teleporter.set("enabled", false)
 
-	var pad := arena.get_node("BouncePad")
+	var pad := arena.get_node("BouncePads/BouncePad")
 	pad.set("enabled", false)
 
 	arena_container.add_child(arena)

@@ -29,13 +29,16 @@ Each player has independent keyboard controls.
 
 ## Current Features
 
-- Player movement and animations.
+- Player movement, acceleration, and animations.
+- Slope movement with floor snapping and visual character rotation.
 - Four playable character colors.
 - Multiplayer player spawning.
 - IT indicator and tag transfer system.
 - Pairwise overlap protection to prevent repeated tagging between the same two players while they remain in contact.
-- Bounce pads with physical side collisions.
-- Paired teleporters with temporary player transitions and cooldown-based respawning.
+- Bounce pads with physical side collisions and animated bounce effects.
+- Paired teleporters with temporary player transitions, rotating portal visuals, and cooldown-based respawning.
+- Initial grassy arena layout with platforms, background, and boundaries.
+- Dynamic camera framing that adjusts zoom to keep players within screen-relative margins.
 - Match lifecycle management with waiting, countdown, playing, and finished states.
 - Pre-match countdown and live match timer.
 - Round-end screen identifying the losing player.
@@ -49,8 +52,8 @@ Each player has independent keyboard controls.
 - Local-online multiplayer, allowing multiple players on one device to join an online lobby.
 - Flexible control selection for a solo player on an online device.
 - Friends list and direct lobby invitations.
-- Three themed arenas: grassy, winter, and Egypt.
-- Optional buffs, improved movement, and additional gameplay effects.
+- Winter and Egypt themed arenas.
+- Optional buffs, additional movement refinements, and gameplay effects.
 - Sound effects and additional visual polish.
 - Android touchscreen controls.
 - Online multiplayer with PC and Android support.

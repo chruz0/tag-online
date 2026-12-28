@@ -3,9 +3,22 @@
 [ext_resource type="Script" uid="uid://clvry0mlpaef6" path="res://scripts/arenas/arena_controller.gd" id="1_v5b8t"]
 [ext_resource type="PackedScene" uid="uid://dqfu5fnemomgk" path="res://scenes/arenas/bounce_pad.tscn" id="2_38qi8"]
 [ext_resource type="Script" uid="uid://he4o4b77cpf7" path="res://scripts/arenas/teleporter_manager.gd" id="2_fjsh2"]
+[ext_resource type="PackedScene" uid="uid://btn5ykdkf8x1o" path="res://scenes/arenas/background.tscn" id="3_gg6ix"]
+[ext_resource type="Texture2D" uid="uid://chs48n8ut0ep7" path="res://assets/tag/shared-1-sheet2.png" id="3_svaod"]
+[ext_resource type="PackedScene" uid="uid://ll55wytv2bye" path="res://scenes/arenas/grass_platform.tscn" id="4_2je12"]
+[ext_resource type="Texture2D" uid="uid://dg8l411ae7bya" path="res://assets/tag/platformup_map1-sheet0.png" id="4_cndpj"]
+[ext_resource type="Script" uid="uid://53vel31okgva" path="res://scripts/arenas/arena_camera.gd" id="5_wy2pp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f0y8u"]
+size = Vector2(509, 79.47795)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dpjl0"]
-distance = -14.0
+normal = Vector2(1, 0)
+distance = 5594.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wy2pp"]
+normal = Vector2(1, 0)
+distance = 7050.0
 
 [node name="TestArena" type="Node2D" unique_id=241507141]
 
@@ -17,41 +30,954 @@ player_count = 4
 script = ExtResource("2_fjsh2")
 teleporter_locations = [NodePath("../TeleporterLocations/Location1"), NodePath("../TeleporterLocations/Location2"), NodePath("../TeleporterLocations/Location3")]
 
+[node name="Background" parent="." unique_id=1774025002 instance=ExtResource("3_gg6ix")]
+scroll_offset = Vector2(-130, -2024)
+
 [node name="TeleporterLocations" type="Node2D" parent="." unique_id=1680749002]
 
 [node name="Location1" type="Node2D" parent="TeleporterLocations" unique_id=104000923]
 
 [node name="PortalA" type="Marker2D" parent="TeleporterLocations/Location1" unique_id=568724686]
-position = Vector2(126, 378)
+position = Vector2(-3732, 1627)
 
 [node name="PortalB" type="Marker2D" parent="TeleporterLocations/Location1" unique_id=247652497]
-position = Vector2(-230, 114)
+position = Vector2(1073, -1281)
 
 [node name="Location2" type="Node2D" parent="TeleporterLocations" unique_id=1417208605]
 
 [node name="PortalA" type="Marker2D" parent="TeleporterLocations/Location2" unique_id=1523065767]
-position = Vector2(-793, 295)
+position = Vector2(-4407, 371)
 
 [node name="PortalB" type="Marker2D" parent="TeleporterLocations/Location2" unique_id=1375219752]
+position = Vector2(3822, -1527)
 
 [node name="Location3" type="Node2D" parent="TeleporterLocations" unique_id=864900142]
 
 [node name="PortalA" type="Marker2D" parent="TeleporterLocations/Location3" unique_id=1749576325]
-position = Vector2(754, 359)
+position = Vector2(-4867, -1081)
 
 [node name="PortalB" type="Marker2D" parent="TeleporterLocations/Location3" unique_id=313404634]
-position = Vector2(417, 273)
+position = Vector2(1066, 723)
+
+[node name="Location4" type="Node2D" parent="TeleporterLocations" unique_id=648585085]
+
+[node name="PortalA" type="Marker2D" parent="TeleporterLocations/Location4" unique_id=671953088]
+position = Vector2(-5090, 2354)
+
+[node name="PortalB" type="Marker2D" parent="TeleporterLocations/Location4" unique_id=1166161045]
+position = Vector2(5781, -544)
 
 [node name="Players" type="Node2D" parent="." unique_id=215388301]
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=156425645]
+[node name="Base" type="StaticBody2D" parent="." unique_id=156425645]
+position = Vector2(-13, 1935)
 collision_layer = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=372487538]
-position = Vector2(0, 389)
+[node name="Sprite2D" type="Sprite2D" parent="Base" unique_id=1882396513]
+position = Vector2(1206.5004, 1650)
+scale = Vector2(512.8077, 80)
+texture = ExtResource("3_svaod")
+region_enabled = true
+region_rect = Rect2(0, 0, 26.672638, 26.741581)
+
+[node name="Base Platforms" type="Node2D" parent="Base" unique_id=1070871586]
+
+[node name="GrassPlatform73" type="StaticBody2D" parent="Base/Base Platforms" unique_id=1664274589]
+position = Vector2(-4188, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform73" unique_id=583668367]
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform73" unique_id=879001998]
+position = Vector2(127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform73" unique_id=347629576]
+position = Vector2(-127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform73" unique_id=16421561]
+position = Vector2(-254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform73" unique_id=718426513]
+position = Vector2(-63.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform74" type="StaticBody2D" parent="Base/Base Platforms" unique_id=805610172]
+position = Vector2(-4188, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform74" unique_id=1003618518]
+position = Vector2(508, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform74" unique_id=705140451]
+position = Vector2(635, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform74" unique_id=726320071]
+position = Vector2(381, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform74" unique_id=328683542]
+position = Vector2(254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform74" unique_id=1226927543]
+position = Vector2(444.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform75" type="StaticBody2D" parent="Base/Base Platforms" unique_id=692855501]
+position = Vector2(-5204, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform75" unique_id=378032667]
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform75" unique_id=648750922]
+position = Vector2(127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform75" unique_id=167481957]
+position = Vector2(-127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform75" unique_id=1292052208]
+position = Vector2(-254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform75" unique_id=1352827184]
+position = Vector2(-63.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform76" type="StaticBody2D" parent="Base/Base Platforms" unique_id=638681685]
+position = Vector2(-5204, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform76" unique_id=2075717943]
+position = Vector2(508, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform76" unique_id=1911771801]
+position = Vector2(635, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform76" unique_id=9098056]
+position = Vector2(381, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform76" unique_id=329990671]
+position = Vector2(254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform76" unique_id=480793865]
+position = Vector2(444.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform77" type="StaticBody2D" parent="Base/Base Platforms" unique_id=1629944362]
+position = Vector2(-2157, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform77" unique_id=1597376484]
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform77" unique_id=621847290]
+position = Vector2(127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform77" unique_id=773380941]
+position = Vector2(-127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform77" unique_id=1241440713]
+position = Vector2(-254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform77" unique_id=57432607]
+position = Vector2(-63.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform78" type="StaticBody2D" parent="Base/Base Platforms" unique_id=2089373932]
+position = Vector2(-2157, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform78" unique_id=19309731]
+position = Vector2(508, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform78" unique_id=236678805]
+position = Vector2(635, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform78" unique_id=1768256809]
+position = Vector2(381, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform78" unique_id=1039983087]
+position = Vector2(254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform78" unique_id=234059925]
+position = Vector2(444.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform79" type="StaticBody2D" parent="Base/Base Platforms" unique_id=1009811729]
+position = Vector2(-3173, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform79" unique_id=169175112]
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform79" unique_id=597013834]
+position = Vector2(127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform79" unique_id=24645958]
+position = Vector2(-127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform79" unique_id=361168467]
+position = Vector2(-254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform79" unique_id=908824195]
+position = Vector2(-63.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform80" type="StaticBody2D" parent="Base/Base Platforms" unique_id=1957980714]
+position = Vector2(-3173, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform80" unique_id=1305357018]
+position = Vector2(508, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform80" unique_id=2106134388]
+position = Vector2(635, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform80" unique_id=160569887]
+position = Vector2(381, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform80" unique_id=1391823759]
+position = Vector2(254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform80" unique_id=98768069]
+position = Vector2(444.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform81" type="StaticBody2D" parent="Base/Base Platforms" unique_id=2117090182]
+position = Vector2(-125, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform81" unique_id=1539135288]
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform81" unique_id=1599508630]
+position = Vector2(127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform81" unique_id=451717498]
+position = Vector2(-127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform81" unique_id=736387205]
+position = Vector2(-254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform81" unique_id=513456702]
+position = Vector2(-63.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform82" type="StaticBody2D" parent="Base/Base Platforms" unique_id=371707238]
+position = Vector2(-125, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform82" unique_id=1750859499]
+position = Vector2(508, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform82" unique_id=492738487]
+position = Vector2(635, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform82" unique_id=241287631]
+position = Vector2(381, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform82" unique_id=2077078841]
+position = Vector2(254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform82" unique_id=1592147554]
+position = Vector2(444.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform83" type="StaticBody2D" parent="Base/Base Platforms" unique_id=1686994731]
+position = Vector2(-1141, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform83" unique_id=2057530425]
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform83" unique_id=142986671]
+position = Vector2(127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform83" unique_id=796237942]
+position = Vector2(-127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform83" unique_id=483662997]
+position = Vector2(-254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform83" unique_id=911633501]
+position = Vector2(-63.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform84" type="StaticBody2D" parent="Base/Base Platforms" unique_id=495590972]
+position = Vector2(-1141, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform84" unique_id=1938823932]
+position = Vector2(508, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform84" unique_id=2145506272]
+position = Vector2(635, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform84" unique_id=197279604]
+position = Vector2(381, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform84" unique_id=117711622]
+position = Vector2(254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform84" unique_id=368456101]
+position = Vector2(444.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform85" type="StaticBody2D" parent="Base/Base Platforms" unique_id=1261953166]
+position = Vector2(1906, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform85" unique_id=1225309514]
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform85" unique_id=1913084175]
+position = Vector2(127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform85" unique_id=1493624488]
+position = Vector2(-127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform85" unique_id=1364125026]
+position = Vector2(-254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform85" unique_id=1638429122]
+position = Vector2(-63.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform86" type="StaticBody2D" parent="Base/Base Platforms" unique_id=1479986939]
+position = Vector2(1906, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform86" unique_id=207684271]
+position = Vector2(508, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform86" unique_id=1867290817]
+position = Vector2(635, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform86" unique_id=451195263]
+position = Vector2(381, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform86" unique_id=366145616]
+position = Vector2(254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform86" unique_id=1306521012]
+position = Vector2(444.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform87" type="StaticBody2D" parent="Base/Base Platforms" unique_id=58430993]
+position = Vector2(890, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform87" unique_id=167250480]
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform87" unique_id=1072690919]
+position = Vector2(127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform87" unique_id=2094911132]
+position = Vector2(-127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform87" unique_id=474565301]
+position = Vector2(-254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform87" unique_id=1662869737]
+position = Vector2(-63.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform88" type="StaticBody2D" parent="Base/Base Platforms" unique_id=1490859409]
+position = Vector2(890, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform88" unique_id=578963623]
+position = Vector2(508, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform88" unique_id=1374311567]
+position = Vector2(635, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform88" unique_id=469695823]
+position = Vector2(381, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform88" unique_id=284493932]
+position = Vector2(254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform88" unique_id=910246286]
+position = Vector2(444.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform89" type="StaticBody2D" parent="Base/Base Platforms" unique_id=413778918]
+position = Vector2(3931, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform89" unique_id=470285192]
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform89" unique_id=454491920]
+position = Vector2(127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform89" unique_id=680847252]
+position = Vector2(-127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform89" unique_id=239771511]
+position = Vector2(-254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform89" unique_id=43514027]
+position = Vector2(-63.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform90" type="StaticBody2D" parent="Base/Base Platforms" unique_id=173530562]
+position = Vector2(3931, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform90" unique_id=1671797324]
+position = Vector2(508, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform90" unique_id=105782714]
+position = Vector2(635, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform90" unique_id=1674912202]
+position = Vector2(381, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform90" unique_id=53741019]
+position = Vector2(254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform90" unique_id=744194364]
+position = Vector2(444.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform91" type="StaticBody2D" parent="Base/Base Platforms" unique_id=894968075]
+position = Vector2(2915, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform91" unique_id=1170158334]
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform91" unique_id=221541514]
+position = Vector2(127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform91" unique_id=254711358]
+position = Vector2(-127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform91" unique_id=1762907664]
+position = Vector2(-254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform91" unique_id=1344139505]
+position = Vector2(-63.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform92" type="StaticBody2D" parent="Base/Base Platforms" unique_id=153690371]
+position = Vector2(2915, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform92" unique_id=2100677415]
+position = Vector2(508, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform92" unique_id=386726148]
+position = Vector2(635, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform92" unique_id=421518370]
+position = Vector2(381, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform92" unique_id=1563588979]
+position = Vector2(254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform92" unique_id=1955756964]
+position = Vector2(444.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform93" type="StaticBody2D" parent="Base/Base Platforms" unique_id=1526577839]
+position = Vector2(5962, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform93" unique_id=1248200372]
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform93" unique_id=91074055]
+position = Vector2(127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform93" unique_id=491414719]
+position = Vector2(-127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform93" unique_id=1159805428]
+position = Vector2(-254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform93" unique_id=85179299]
+position = Vector2(-63.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform94" type="StaticBody2D" parent="Base/Base Platforms" unique_id=969729494]
+position = Vector2(5962, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform94" unique_id=2138272015]
+position = Vector2(508, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform94" unique_id=1669223115]
+position = Vector2(635, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform94" unique_id=801330037]
+position = Vector2(381, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform94" unique_id=1161446772]
+position = Vector2(254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform94" unique_id=439054377]
+position = Vector2(444.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform95" type="StaticBody2D" parent="Base/Base Platforms" unique_id=983246329]
+position = Vector2(4946, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform95" unique_id=262794163]
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform95" unique_id=178647869]
+position = Vector2(127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform95" unique_id=1797485270]
+position = Vector2(-127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform95" unique_id=1879186454]
+position = Vector2(-254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform95" unique_id=1395541701]
+position = Vector2(-63.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform96" type="StaticBody2D" parent="Base/Base Platforms" unique_id=1088444050]
+position = Vector2(4946, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform96" unique_id=1401102841]
+position = Vector2(508, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform96" unique_id=1153565982]
+position = Vector2(635, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform96" unique_id=2013718424]
+position = Vector2(381, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform96" unique_id=1572876621]
+position = Vector2(254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform96" unique_id=1629027617]
+position = Vector2(444.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform97" type="StaticBody2D" parent="Base/Base Platforms" unique_id=426128839]
+position = Vector2(7994, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform97" unique_id=1771114231]
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform97" unique_id=2005320807]
+position = Vector2(127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform97" unique_id=1668968644]
+position = Vector2(-127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform97" unique_id=2132328301]
+position = Vector2(-254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform97" unique_id=2108779717]
+position = Vector2(-63.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform99" type="StaticBody2D" parent="Base/Base Platforms" unique_id=983250341]
+position = Vector2(6978, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform99" unique_id=1564338964]
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform99" unique_id=820978585]
+position = Vector2(127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform99" unique_id=387219896]
+position = Vector2(-127, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform99" unique_id=792886618]
+position = Vector2(-254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform99" unique_id=416004413]
+position = Vector2(-63.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="GrassPlatform100" type="StaticBody2D" parent="Base/Base Platforms" unique_id=1021243900]
+position = Vector2(6978, 628)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform100" unique_id=884499978]
+position = Vector2(508, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform100" unique_id=189507208]
+position = Vector2(635, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform100" unique_id=1541334521]
+position = Vector2(381, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Base/Base Platforms/GrassPlatform100" unique_id=1027479165]
+position = Vector2(254, 0)
+texture = ExtResource("4_cndpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Base Platforms/GrassPlatform100" unique_id=163655749]
+position = Vector2(444.5, 0.26098633)
+shape = SubResource("RectangleShape2D_f0y8u")
+
+[node name="Wall1" type="StaticBody2D" parent="." unique_id=683230836]
+position = Vector2(-11636, -814)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall1" unique_id=162984373]
+position = Vector2(702, 421)
 shape = SubResource("WorldBoundaryShape2D_dpjl0")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1747211578]
+[node name="Sprite2D" type="Sprite2D" parent="Wall1" unique_id=1445563597]
+position = Vector2(5842.0005, 2340)
+scale = Vector2(34.02882, 391.0048)
+texture = ExtResource("3_svaod")
+region_enabled = true
+region_rect = Rect2(0, 0, 26.672638, 26.741581)
 
-[node name="BouncePad" parent="." unique_id=1581290900 instance=ExtResource("2_38qi8")]
-position = Vector2(-243, 401)
+[node name="Wall2" type="StaticBody2D" parent="." unique_id=1135299206]
+position = Vector2(14292, 2049)
+rotation = -3.1415927
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall2" unique_id=276753175]
+position = Vector2(702, 421)
+shape = SubResource("WorldBoundaryShape2D_wy2pp")
+
+[node name="Sprite2D" type="Sprite2D" parent="Wall2" unique_id=2132999516]
+position = Vector2(7295.9995, 3549.0005)
+scale = Vector2(34.02882, 401.43222)
+texture = ExtResource("3_svaod")
+region_enabled = true
+region_rect = Rect2(0, 0, 26.672638, 26.741581)
+
+[node name="ArenaCamera" type="Camera2D" parent="." unique_id=1747211578]
+process_callback = 0
+limit_left = -5999
+limit_top = -3499
+limit_right = 7201
+limit_bottom = 3301
+script = ExtResource("5_wy2pp")
+
+[node name="Platforms" type="Node2D" parent="." unique_id=894097505]
+
+[node name="GrassPlatform" parent="Platforms" unique_id=264925338 instance=ExtResource("4_2je12")]
+position = Vector2(0, -51)
+
+[node name="GrassPlatform3" parent="Platforms" unique_id=524948626 instance=ExtResource("4_2je12")]
+position = Vector2(-509, -51)
+
+[node name="GrassPlatform5" parent="Platforms" unique_id=869419613 instance=ExtResource("4_2je12")]
+position = Vector2(-1018, -51)
+
+[node name="GrassPlatform38" parent="Platforms" unique_id=368331341 instance=ExtResource("4_2je12")]
+position = Vector2(-1018, -699)
+
+[node name="GrassPlatform39" parent="Platforms" unique_id=26908254 instance=ExtResource("4_2je12")]
+position = Vector2(-1250, -699)
+
+[node name="GrassPlatform40" parent="Platforms" unique_id=1117493050 instance=ExtResource("4_2je12")]
+position = Vector2(-545, -699)
+
+[node name="GrassPlatform41" parent="Platforms" unique_id=2135168848 instance=ExtResource("4_2je12")]
+position = Vector2(-331, -699)
+
+[node name="GrassPlatform45" parent="Platforms" unique_id=1995021648 instance=ExtResource("4_2je12")]
+position = Vector2(1471, -699)
+
+[node name="GrassPlatform46" parent="Platforms" unique_id=366967978 instance=ExtResource("4_2je12")]
+position = Vector2(1976, -699)
+
+[node name="GrassPlatform47" parent="Platforms" unique_id=1383098634 instance=ExtResource("4_2je12")]
+position = Vector2(2479, -699)
+
+[node name="GrassPlatform48" parent="Platforms" unique_id=2005153251 instance=ExtResource("4_2je12")]
+position = Vector2(2976, -699)
+
+[node name="GrassPlatform51" parent="Platforms" unique_id=2137003896 instance=ExtResource("4_2je12")]
+position = Vector2(3350, -1399)
+
+[node name="GrassPlatform52" parent="Platforms" unique_id=1147047143 instance=ExtResource("4_2je12")]
+position = Vector2(3847, -1399)
+
+[node name="GrassPlatform53" parent="Platforms" unique_id=992885182 instance=ExtResource("4_2je12")]
+position = Vector2(4352, -1399)
+
+[node name="GrassPlatform54" parent="Platforms" unique_id=1127729968 instance=ExtResource("4_2je12")]
+position = Vector2(4559, -1399)
+
+[node name="GrassPlatform49" parent="Platforms" unique_id=665236872 instance=ExtResource("4_2je12")]
+position = Vector2(3477, -699)
+
+[node name="GrassPlatform42" parent="Platforms" unique_id=2033433541 instance=ExtResource("4_2je12")]
+position = Vector2(61, -1158)
+
+[node name="GrassPlatform43" parent="Platforms" unique_id=1394760962 instance=ExtResource("4_2je12")]
+position = Vector2(572, -1158)
+
+[node name="GrassPlatform44" parent="Platforms" unique_id=492434150 instance=ExtResource("4_2je12")]
+position = Vector2(1075, -1158)
+
+[node name="GrassPlatform17" parent="Platforms" unique_id=1073155639 instance=ExtResource("4_2je12")]
+position = Vector2(-1908, -51)
+
+[node name="GrassPlatform18" parent="Platforms" unique_id=1589036881 instance=ExtResource("4_2je12")]
+position = Vector2(-2417, -51)
+
+[node name="GrassPlatform19" parent="Platforms" unique_id=603925032 instance=ExtResource("4_2je12")]
+position = Vector2(-2926, -51)
+
+[node name="GrassPlatform31" parent="Platforms" unique_id=1510847664 instance=ExtResource("4_2je12")]
+position = Vector2(-1919, 1202)
+
+[node name="GrassPlatform35" parent="Platforms" unique_id=725944101 instance=ExtResource("4_2je12")]
+position = Vector2(-1432, 1409)
+rotation = 0.61086524
+
+[node name="GrassPlatform36" parent="Platforms" unique_id=2077322279 instance=ExtResource("4_2je12")]
+position = Vector2(-1021.0001, 1698)
+rotation = 0.61086524
+
+[node name="GrassPlatform37" parent="Platforms" unique_id=1133402250 instance=ExtResource("4_2je12")]
+position = Vector2(-601, 1992.0001)
+rotation = 0.61086524
+
+[node name="GrassPlatform50" parent="Platforms" unique_id=188358165 instance=ExtResource("4_2je12")]
+position = Vector2(5060, -1247.9995)
+rotation = 0.48637542
+
+[node name="GrassPlatform32" parent="Platforms" unique_id=1898551703 instance=ExtResource("4_2je12")]
+position = Vector2(-2428, 1202)
+
+[node name="GrassPlatform33" parent="Platforms" unique_id=514914208 instance=ExtResource("4_2je12")]
+position = Vector2(-2937, 1202)
+
+[node name="GrassPlatform25" parent="Platforms" unique_id=1231273381 instance=ExtResource("4_2je12")]
+position = Vector2(-4834, -51)
+
+[node name="GrassPlatform26" parent="Platforms" unique_id=454498836 instance=ExtResource("4_2je12")]
+position = Vector2(-4147, -458)
+
+[node name="GrassPlatform2" parent="Platforms" unique_id=1252522730 instance=ExtResource("4_2je12")]
+position = Vector2(509, -51)
+
+[node name="GrassPlatform4" parent="Platforms" unique_id=1574433153 instance=ExtResource("4_2je12")]
+position = Vector2(949, -51)
+
+[node name="GrassPlatform12" parent="Platforms" unique_id=280659444 instance=ExtResource("4_2je12")]
+position = Vector2(1195, -51)
+
+[node name="GrassPlatform55" parent="Platforms" unique_id=1283016936 instance=ExtResource("4_2je12")]
+position = Vector2(3271, 322)
+
+[node name="GrassPlatform56" parent="Platforms" unique_id=608070373 instance=ExtResource("4_2je12")]
+position = Vector2(3776, 322)
+
+[node name="GrassPlatform57" parent="Platforms" unique_id=31638315 instance=ExtResource("4_2je12")]
+position = Vector2(4287, 322)
+
+[node name="GrassPlatform58" parent="Platforms" unique_id=91392047 instance=ExtResource("4_2je12")]
+position = Vector2(4792, 322)
+
+[node name="GrassPlatform59" parent="Platforms" unique_id=1896541294 instance=ExtResource("4_2je12")]
+position = Vector2(5281, 322)
+
+[node name="GrassPlatform60" parent="Platforms" unique_id=1143212495 instance=ExtResource("4_2je12")]
+position = Vector2(5972, -427)
+
+[node name="GrassPlatform61" parent="Platforms" unique_id=651840546 instance=ExtResource("4_2je12")]
+position = Vector2(3236, 1131)
+
+[node name="GrassPlatform62" parent="Platforms" unique_id=2102010504 instance=ExtResource("4_2je12")]
+position = Vector2(3742, 1131)
+
+[node name="GrassPlatform63" parent="Platforms" unique_id=597222927 instance=ExtResource("4_2je12")]
+position = Vector2(4249, 1131)
+
+[node name="GrassPlatform64" parent="Platforms" unique_id=1949634520 instance=ExtResource("4_2je12")]
+position = Vector2(4560, 1131)
+
+[node name="GrassPlatform65" parent="Platforms" unique_id=1408427893 instance=ExtResource("4_2je12")]
+position = Vector2(4560, 1941)
+
+[node name="GrassPlatform66" parent="Platforms" unique_id=2040823450 instance=ExtResource("4_2je12")]
+position = Vector2(4063, 1941)
+
+[node name="GrassPlatform67" parent="Platforms" unique_id=2141753469 instance=ExtResource("4_2je12")]
+position = Vector2(3566, 1941)
+
+[node name="GrassPlatform68" parent="Platforms" unique_id=1268554042 instance=ExtResource("4_2je12")]
+position = Vector2(3069, 1941)
+
+[node name="GrassPlatform69" parent="Platforms" unique_id=333099507 instance=ExtResource("4_2je12")]
+position = Vector2(2585, 1941)
+
+[node name="GrassPlatform70" parent="Platforms" unique_id=1208894544 instance=ExtResource("4_2je12")]
+position = Vector2(4998, 1941)
+
+[node name="GrassPlatform71" parent="Platforms" unique_id=1933111897 instance=ExtResource("4_2je12")]
+position = Vector2(5423, 1941)
+
+[node name="GrassPlatform72" parent="Platforms" unique_id=1376883048 instance=ExtResource("4_2je12")]
+position = Vector2(5875, 1941)
+
+[node name="GrassPlatform6" parent="Platforms" unique_id=765238180 instance=ExtResource("4_2je12")]
+position = Vector2(-297, 506)
+
+[node name="GrassPlatform7" parent="Platforms" unique_id=1557651585 instance=ExtResource("4_2je12")]
+position = Vector2(-806, 506)
+
+[node name="GrassPlatform8" parent="Platforms" unique_id=1628983263 instance=ExtResource("4_2je12")]
+position = Vector2(-1315, 506)
+
+[node name="GrassPlatform9" parent="Platforms" unique_id=1121656624 instance=ExtResource("4_2je12")]
+position = Vector2(212, 506)
+
+[node name="GrassPlatform10" parent="Platforms" unique_id=1253927017 instance=ExtResource("4_2je12")]
+position = Vector2(721, 506)
+
+[node name="GrassPlatform20" parent="Platforms" unique_id=367491038 instance=ExtResource("4_2je12")]
+position = Vector2(-4010, 506)
+
+[node name="GrassPlatform21" parent="Platforms" unique_id=1331127116 instance=ExtResource("4_2je12")]
+position = Vector2(-4519, 506)
+
+[node name="GrassPlatform29" parent="Platforms" unique_id=1828068578 instance=ExtResource("4_2je12")]
+position = Vector2(-4536, 1815)
+
+[node name="GrassPlatform30" parent="Platforms" unique_id=723205468 instance=ExtResource("4_2je12")]
+position = Vector2(-4023, 1815)
+
+[node name="GrassPlatform34" parent="Platforms" unique_id=1198472829 instance=ExtResource("4_2je12")]
+position = Vector2(-3700, 1815)
+
+[node name="GrassPlatform22" parent="Platforms" unique_id=279143318 instance=ExtResource("4_2je12")]
+position = Vector2(-5028, 506)
+
+[node name="GrassPlatform27" parent="Platforms" unique_id=2043635591 instance=ExtResource("4_2je12")]
+position = Vector2(-5028, -953)
+
+[node name="GrassPlatform28" parent="Platforms" unique_id=145462691 instance=ExtResource("4_2je12")]
+position = Vector2(-4791, -953)
+
+[node name="GrassPlatform23" parent="Platforms" unique_id=1254105277 instance=ExtResource("4_2je12")]
+position = Vector2(-3501, 506)
+
+[node name="GrassPlatform24" parent="Platforms" unique_id=73056102 instance=ExtResource("4_2je12")]
+position = Vector2(-2992, 506)
+
+[node name="GrassPlatform14" parent="Platforms" unique_id=1030329626 instance=ExtResource("4_2je12")]
+position = Vector2(615, 848)
+
+[node name="GrassPlatform15" parent="Platforms" unique_id=24356309 instance=ExtResource("4_2je12")]
+position = Vector2(1124, 848)
+
+[node name="GrassPlatform16" parent="Platforms" unique_id=281152780 instance=ExtResource("4_2je12")]
+position = Vector2(1633, 848)
+
+[node name="GrassPlatform11" parent="Platforms" unique_id=2069158596 instance=ExtResource("4_2je12")]
+position = Vector2(1230, 506)
+
+[node name="GrassPlatform13" parent="Platforms" unique_id=411995855 instance=ExtResource("4_2je12")]
+position = Vector2(1458, 506)
+
+[node name="BouncePads" type="Node2D" parent="." unique_id=860445215]
+
+[node name="BouncePad" parent="BouncePads" unique_id=1581290900 instance=ExtResource("2_38qi8")]
+position = Vector2(6332, 2432)

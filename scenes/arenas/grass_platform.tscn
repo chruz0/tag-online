@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://ll55wytv2bye"]
+
+[ext_resource type="Texture2D" uid="uid://dg8l411ae7bya" path="res://assets/tag/platformup_map1-sheet0.png" id="1_rwhsw"]
+[ext_resource type="Texture2D" uid="uid://chs48n8ut0ep7" path="res://assets/tag/shared-1-sheet2.png" id="2_f0y8u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f0y8u"]
+size = Vector2(509, 79.47795)
+
+[node name="GrassPlatform" type="StaticBody2D" unique_id=1664274589]
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=583668367]
+texture = ExtResource("1_rwhsw")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D" unique_id=1613782335]
+show_behind_parent = true
+position = Vector2(4.7683716e-07, 15.625)
+scale = Vector2(4.789264, 1.8796296)
+texture = ExtResource("2_f0y8u")
+region_enabled = true
+region_rect = Rect2(0, 0, 26.723019, 27.05748)
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=879001998]
+position = Vector2(127, 0)
+texture = ExtResource("1_rwhsw")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D2" unique_id=76937056]
+show_behind_parent = true
+position = Vector2(4.7683716e-07, 15.625)
+scale = Vector2(4.789264, 1.8796296)
+texture = ExtResource("2_f0y8u")
+region_enabled = true
+region_rect = Rect2(0, 0, 26.723019, 27.05748)
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=347629576]
+position = Vector2(-127, 0)
+texture = ExtResource("1_rwhsw")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D3" unique_id=873979389]
+show_behind_parent = true
+position = Vector2(4.7683716e-07, 15.625)
+scale = Vector2(4.789264, 1.8796296)
+texture = ExtResource("2_f0y8u")
+region_enabled = true
+region_rect = Rect2(0, 0, 26.723019, 27.05748)
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=16421561]
+position = Vector2(-254, 0)
+texture = ExtResource("1_rwhsw")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D4" unique_id=1355932220]
+show_behind_parent = true
+position = Vector2(4.7683716e-07, 15.625)
+scale = Vector2(4.789264, 1.8796296)
+texture = ExtResource("2_f0y8u")
+region_enabled = true
+region_rect = Rect2(0, 0, 26.723019, 27.05748)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=718426513]
+position = Vector2(-63.5, 0.26102448)
+shape = SubResource("RectangleShape2D_f0y8u")

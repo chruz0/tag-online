@@ -1,10 +1,12 @@
 extends Node2D
 
-@export var bounce_strength: float = 650.0
+@export var bounce_strength: float = 5000.0
 
 @export var enabled: bool = true
 
 @onready var bounce_area: Area2D = $BounceArea
+
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 
 func _ready() -> void:
@@ -27,3 +29,4 @@ func _on_body_entered(body: Node2D) -> void:
 	var player := body as PlayerRunner
 
 	player.velocity.y = -bounce_strength
+	animated_sprite_2d.play("bounce")

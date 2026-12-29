@@ -4,8 +4,17 @@ class_name PlayerRunner
 # Player configuration
 @export_range(0, 3) var player_index: int = 0
 @export var move_speed: float = 1500
-@export var move_acceleration: float = 8000.0
-@export var jump_velocity: float = -2700
+
+@export_group("Movement")
+@export var ground_acceleration: float = 6000.0
+@export var air_acceleration: float = 4000.0
+@export var ground_deceleration: float = 6000.0
+@export var air_deceleration: float = 10000.0
+@export var jump_velocity: float = -2600.0
+
+@export_group("Jump Assistance")
+@export var coyote_time: float = 0.05
+@export var jump_buffer_time: float = 0.12
 
 # Player colors, ordered by player index.
 const PLAYER_COLORS: Array[String] = [
@@ -30,6 +39,9 @@ var sprite_base_position: Vector2
 var gravity: float = ProjectSettings.get_setting(
 	"physics/2d/default_gravity"
 ) * 5
+
+var coyote_timer: float = 0.0
+var jump_buffer_timer: float = 0.0
 
 var can_control: bool = true
 
@@ -95,6 +107,8 @@ func _physics_process(delta: float) -> void:
 	# Freeze horizontal movement and ignore input during countdown.
 	if not can_control:
 		velocity.x = 0.0
+		coyote_timer = 0.0
+		jump_buffer_timer = 0.0
 		move_and_slide()
 		update_slope_rotation(delta)
 		update_animation(0.0)
@@ -108,17 +122,42 @@ func _physics_process(delta: float) -> void:
 		"move_right_p" + suffix
 	)
 
-	# Jump.
-	if Input.is_action_just_pressed("jump_p" + suffix) and is_on_floor():
+	# Update coyote time.
+	if is_on_floor():
+		coyote_timer = coyote_time
+	else:
+		coyote_timer = maxf(coyote_timer - delta, 0.0)
+
+	# Update jump input buffer.
+	if Input.is_action_just_pressed("jump_p" + suffix):
+		jump_buffer_timer = jump_buffer_time
+	else:
+		jump_buffer_timer = maxf(jump_buffer_timer - delta, 0.0)
+
+	# Jump if the input is buffered and jumping is still possible.
+	if jump_buffer_timer > 0.0 and coyote_timer > 0.0:
 		velocity.y = jump_velocity
+		jump_buffer_timer = 0.0
+		coyote_timer = 0.0
 
 	# Horizontal movement.
-	var target_speed := direction * move_speed
-	velocity.x = move_toward(
-		velocity.x,
-		target_speed,
-		move_acceleration * delta
-	)
+	if direction != 0:
+		var acceleration := ground_acceleration if is_on_floor() else air_acceleration
+		var target_speed := direction * move_speed
+
+		velocity.x = move_toward(
+			velocity.x,
+			target_speed,
+			acceleration * delta
+		)
+	else:
+		var deceleration_rate := ground_deceleration if is_on_floor() else air_deceleration
+
+		velocity.x = move_toward(
+			velocity.x,
+			0.0,
+			deceleration_rate * delta
+		)
 
 	# Flip character when changing direction.
 	if direction != 0:

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://xi8va471w5l0"]
+
+[ext_resource type="Script" uid="uid://bn536c34gpsxw" path="res://scripts/main.gd" id="1_hyk8p"]
+
+[node name="Main" type="Node" unique_id=504486609]
+script = ExtResource("1_hyk8p")
+
+[node name="ScreenContainer" type="Control" parent="." unique_id=460498443]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

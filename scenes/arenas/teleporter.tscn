@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cfp8wkcryyt4h" path="res://scripts/arenas/teleporter.gd" id="1_e66ut"]
 [ext_resource type="Texture2D" uid="uid://cgws0qeb6k3qd" path="res://assets/tag/shared-0-sheet1.png" id="2_kpu6c"]
 [ext_resource type="Script" uid="uid://ng08q2t1y7ml" path="res://scripts/arenas/teleporter_rotation.gd" id="3_ddnx5"]
+[ext_resource type="AudioStream" uid="uid://71k5u6dvos6j" path="res://assets/audio/teleport.mp3" id="4_ix4su"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jl4t1"]
 size = Vector2(298, 314)
@@ -34,3 +35,11 @@ script = ExtResource("3_ddnx5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PortalB" unique_id=1146769112]
 shape = SubResource("RectangleShape2D_jl4t1")
+
+[node name="EnterSound" type="AudioStreamPlayer" parent="." unique_id=1864795643]
+stream = ExtResource("4_ix4su")
+volume_db = -15.0
+
+[node name="ExitSound" type="AudioStreamPlayer" parent="." unique_id=1962382443]
+stream = ExtResource("4_ix4su")
+volume_db = -15.0

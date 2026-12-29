@@ -8,6 +8,7 @@ extends Node2D
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 
 func _ready() -> void:
 	bounce_area.body_entered.connect(_on_body_entered)
@@ -29,4 +30,5 @@ func _on_body_entered(body: Node2D) -> void:
 	var player := body as PlayerRunner
 
 	player.velocity.y = -bounce_strength
+	audio_stream_player.play()
 	animated_sprite_2d.play("bounce")

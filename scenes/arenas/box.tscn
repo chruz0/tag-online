@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://h7jtneo4qlgm"]
+
+[ext_resource type="Texture2D" uid="uid://cybgmlljxsqvt" path="res://assets/tag/shared-1-sheet0.png" id="1_wm2fi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3j6wi"]
+size = Vector2(130, 130)
+
+[node name="Box" type="StaticBody2D" unique_id=26350824]
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=948986432]
+texture = ExtResource("1_wm2fi")
+region_enabled = true
+region_rect = Rect2(0, 768, 130, 130)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1863876931]
+shape = SubResource("RectangleShape2D_3j6wi")

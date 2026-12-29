@@ -20,7 +20,7 @@ const TEST_ARENA: PackedScene = preload(
 	"res://scenes/arenas/test_arena.tscn"
 )
 
-@export_range(2, 4) var player_count: int = 4
+@export_range(2, 4) var player_count: int = 2
 
 @export_enum(
 	"60 seconds:60",

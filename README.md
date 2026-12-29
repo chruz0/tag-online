@@ -6,7 +6,7 @@ A multiplayer platforming game inspired by the original [Tag](https://www.welopl
 
 The project is being developed in **Godot 4.8**, with the goal of supporting local multiplayer and eventually online cross-platform play.
 
-## Gameplay (target design)
+## Gameplay
 
 - Supports 2–4 players.
 - One player starts each round as IT.
@@ -30,31 +30,38 @@ Each player has independent keyboard controls.
 ## Current Features
 
 - Player movement, acceleration, and animations.
+- Coyote time and jump input buffering.
+- Separate ground and air acceleration and deceleration.
 - Slope movement with floor snapping and visual character rotation.
 - Four playable character colors.
 - Multiplayer player spawning.
 - IT indicator and tag transfer system.
 - Pairwise overlap protection to prevent repeated tagging between the same two players while they remain in contact.
 - Bounce pads with physical side collisions and animated bounce effects.
-- Paired teleporters with temporary player transitions, rotating portal visuals, and cooldown-based respawning.
+- Paired teleporters with animated player transitions, rotating portal visuals, sound effects, and cooldown-based respawning.
 - Initial grassy arena layout with platforms, background, and boundaries.
-- Dynamic camera framing that adjusts zoom to keep players within screen-relative margins.
+- Dynamic camera framing with a player dead zone and screen-relative margins.
 - Match lifecycle management with waiting, countdown, playing, and finished states.
 - Pre-match countdown and live match timer.
 - Round-end screen identifying the losing player.
 - Rematch functionality that reloads the arena and starts a fresh match.
+- Main menu with initial navigation for local play.
+- Local match setup screen with map and player-count selection.
+- Match duration selection screen (60, 120, or 180 seconds).
 
 ## Planned Features
 
-- Main menu with options to create a lobby, join a lobby, or play locally.
-- Local match setup with player count, map selection, and game settings.
-- Private online lobbies with shareable join codes, player readiness, and host-controlled settings.
+- Complete menu navigation and match configuration.
+- Connect map, player-count, and match-duration selections to gameplay.
+- Controls reminder screen before starting a match.
+- Functional game settings.
+- Create and join private online lobbies with shareable codes, player readiness, and host-controlled settings.
 - Local-online multiplayer, allowing multiple players on one device to join an online lobby.
 - Flexible control selection for a solo player on an online device.
 - Friends list and direct lobby invitations.
-- Winter and Egypt themed arenas.
-- Optional buffs, additional movement refinements, and gameplay effects.
-- Sound effects and additional visual polish.
+- Winter and Egypt themed playable arenas.
+- Optional buffs and additional gameplay effects.
+- Additional sound effects and visual polish.
 - Android touchscreen controls.
 - Online multiplayer with PC and Android support.
 

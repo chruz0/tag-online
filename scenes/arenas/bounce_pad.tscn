@@ -1,98 +1,92 @@
 [gd_scene format=3 uid="uid://dqfu5fnemomgk"]
 
 [ext_resource type="Script" uid="uid://ghgeqvfwak2q" path="res://scripts/arenas/bounce_pad.gd" id="1_mm8l6"]
-[ext_resource type="Texture2D" uid="uid://c5k17ydy5428h" path="res://assets/environments/bounce_pad_yellow.png" id="2_lmpv5"]
+[ext_resource type="Texture2D" uid="uid://d1fvnm3nb6wnf" path="res://assets/environments/bounce_pad_pink.png" id="2_xpakl"]
+[ext_resource type="AudioStream" uid="uid://tpbaymb07a4f" path="res://assets/audio/jump.mp3" id="3_xpakl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgdi5"]
+atlas = ExtResource("2_xpakl")
+region = Rect2(1080, 0, 108, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1koij"]
+atlas = ExtResource("2_xpakl")
+region = Rect2(972, 0, 108, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7tgli"]
+atlas = ExtResource("2_xpakl")
+region = Rect2(864, 0, 108, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_an20q"]
+atlas = ExtResource("2_xpakl")
+region = Rect2(756, 0, 108, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v1fyy"]
+atlas = ExtResource("2_xpakl")
+region = Rect2(648, 0, 108, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0bqt"]
+atlas = ExtResource("2_xpakl")
+region = Rect2(540, 0, 108, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0p0c"]
+atlas = ExtResource("2_xpakl")
+region = Rect2(432, 0, 108, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_snaex"]
+atlas = ExtResource("2_xpakl")
+region = Rect2(324, 0, 108, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glxp2"]
+atlas = ExtResource("2_xpakl")
+region = Rect2(216, 0, 108, 58)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_alo8q"]
-atlas = ExtResource("2_lmpv5")
-region = Rect2(4240, 0, 424, 228)
+atlas = ExtResource("2_xpakl")
+region = Rect2(108, 0, 108, 58)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jqkcy"]
-atlas = ExtResource("2_lmpv5")
-region = Rect2(4240, 0, 424, 228)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qu4go"]
-atlas = ExtResource("2_lmpv5")
-region = Rect2(3816, 0, 424, 228)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1424p"]
-atlas = ExtResource("2_lmpv5")
-region = Rect2(3392, 0, 424, 228)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2jhl5"]
-atlas = ExtResource("2_lmpv5")
-region = Rect2(2968, 0, 424, 228)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vf5pk"]
-atlas = ExtResource("2_lmpv5")
-region = Rect2(2544, 0, 424, 228)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_mvg1f"]
-atlas = ExtResource("2_lmpv5")
-region = Rect2(2120, 0, 424, 228)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0fu0y"]
-atlas = ExtResource("2_lmpv5")
-region = Rect2(1696, 0, 424, 228)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_16hki"]
-atlas = ExtResource("2_lmpv5")
-region = Rect2(1272, 0, 424, 228)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ue0cl"]
-atlas = ExtResource("2_lmpv5")
-region = Rect2(848, 0, 424, 228)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0d7es"]
-atlas = ExtResource("2_lmpv5")
-region = Rect2(424, 0, 424, 228)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rots2"]
-atlas = ExtResource("2_lmpv5")
-region = Rect2(0, 0, 424, 228)
+atlas = ExtResource("2_xpakl")
+region = Rect2(0, 0, 108, 58)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lmpv5"]
-atlas = ExtResource("2_lmpv5")
-region = Rect2(0, 0, 424, 228)
+atlas = ExtResource("2_xpakl")
+region = Rect2(0, 0, 108, 58)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mm8l6"]
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_fgdi5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1koij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7tgli")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_an20q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v1fyy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u0bqt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v0p0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_snaex")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_glxp2")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_alo8q")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jqkcy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qu4go")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1424p")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2jhl5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vf5pk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mvg1f")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0fu0y")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_16hki")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ue0cl")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0d7es")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rots2")
 }],
 "loop": 0,
 "name": &"bounce",
@@ -113,16 +107,16 @@ size = Vector2(368, 179)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lmpv5"]
 size = Vector2(368, 42)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xpakl"]
+size = Vector2(42.666687, 191.66667)
+
 [node name="BouncePad" type="Node2D" unique_id=1183577687]
+scale = Vector2(0.75, 0.75)
 script = ExtResource("1_mm8l6")
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=233340718]
-visible = false
-scale = Vector2(1, 2.235294)
-polygon = PackedVector2Array(-33, -17, -40, 0, 40, 0, 33, -17)
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1643279007]
-position = Vector2(-0.017547607, -21.5)
+position = Vector2(0, -25)
+scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_mm8l6")
 autoplay = "default"
 
@@ -139,3 +133,15 @@ collision_layer = 512
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BounceArea" unique_id=1153892480]
 position = Vector2(0, -111)
 shape = SubResource("RectangleShape2D_lmpv5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="BounceArea" unique_id=1120776862]
+position = Vector2(-169.33334, -3.8333385)
+shape = SubResource("RectangleShape2D_xpakl")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="BounceArea" unique_id=777058530]
+position = Vector2(170.66666, -3.8333385)
+shape = SubResource("RectangleShape2D_xpakl")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1713024578]
+stream = ExtResource("3_xpakl")
+volume_db = -5.0

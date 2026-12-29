@@ -3,19 +3,25 @@
 [ext_resource type="Texture2D" uid="uid://bndvn6wopbqof" path="res://assets/tag/map1_bg-sheet0.png" id="1_vif6l"]
 [ext_resource type="Texture2D" uid="uid://btbpc1mfk4wct" path="res://assets/tag/tiledbackground6-sheet0.png" id="2_a20m8"]
 
-[node name="Background" type="Parallax2D" unique_id=1215662891]
-scale = Vector2(2.5, 2.5)
+[node name="Background" type="Node2D" unique_id=1465447790]
+scale = Vector2(3.7, 4.5)
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1168363134]
+scroll_scale = Vector2(0.01, -0.1)
 repeat_size = Vector2(1278, 0)
 repeat_times = 4
+follow_viewport = false
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=983178151]
-position = Vector2(0, 257)
+[node name="Sprite2D2" type="Sprite2D" parent="Parallax2D" unique_id=2140042526]
+position = Vector2(2.3841855e-07, 0)
+scale = Vector2(5.112, 5.112)
+texture = ExtResource("2_a20m8")
+centered = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=983178151]
+position = Vector2(0, 643.171)
+scale = Vector2(0.9999999, 1)
 texture = ExtResource("1_vif6l")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 1278, 1278)
-
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2140042526]
-scale = Vector2(5.112, 1.028)
-texture = ExtResource("2_a20m8")
-centered = false

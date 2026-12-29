@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://boabolfsfum7s"]
 
 [ext_resource type="Script" uid="uid://bfpc1th2mrgy4" path="res://scripts/ui/match_hud.gd" id="1_khiuf"]
+[ext_resource type="FontFile" uid="uid://bp3x5xpwh83wm" path="res://assets/fonts/chubby-font/Chubby-lx7qX.otf" id="2_25e0a"]
 
 [node name="MatchHUD" type="Control" unique_id=1003061282]
 layout_mode = 3
@@ -27,6 +28,7 @@ grow_vertical = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_y = 5
 theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = ExtResource("2_25e0a")
 theme_override_font_sizes/font_size = 128
 text = "3"
 horizontal_alignment = 1
@@ -43,6 +45,7 @@ offset_transform_position = Vector2(0, 15)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_y = 5
 theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = ExtResource("2_25e0a")
 theme_override_font_sizes/font_size = 64
 text = "120"
 horizontal_alignment = 1
@@ -72,6 +75,7 @@ layout_mode = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_y = 5
 theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = ExtResource("2_25e0a")
 theme_override_font_sizes/font_size = 128
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -79,5 +83,6 @@ vertical_alignment = 1
 [node name="RematchButton" type="Button" parent="RoundEndPanel/VBoxContainer" unique_id=211348609]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_25e0a")
 theme_override_font_sizes/font_size = 64
 text = "REMATCH"

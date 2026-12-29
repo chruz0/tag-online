@@ -1,0 +1,253 @@
+[gd_scene format=3 uid="uid://broftb4lguscv"]
+
+[ext_resource type="Script" uid="uid://bf6moo4kvmng4" path="res://scripts/ui/main_menu.gd" id="1_bxtry"]
+[ext_resource type="Texture2D" uid="uid://bndvn6wopbqof" path="res://assets/tag/map1_bg-sheet0.png" id="1_hiibk"]
+[ext_resource type="Texture2D" uid="uid://f7hpl4ut4mwc" path="res://assets/tag/shared-0-sheet8.png" id="2_swlpu"]
+[ext_resource type="Texture2D" uid="uid://03xia2kn5n00" path="res://assets/tag/shared-0-sheet9.png" id="3_nm0l4"]
+[ext_resource type="Texture2D" uid="uid://cgws0qeb6k3qd" path="res://assets/tag/shared-0-sheet1.png" id="4_bxtry"]
+[ext_resource type="PackedScene" uid="uid://ll55wytv2bye" path="res://scenes/arenas/grass_platform.tscn" id="5_75pso"]
+[ext_resource type="Texture2D" uid="uid://chs48n8ut0ep7" path="res://assets/tag/shared-1-sheet2.png" id="6_swlpu"]
+[ext_resource type="FontFile" uid="uid://bp3x5xpwh83wm" path="res://assets/fonts/chubby-font/Chubby-lx7qX.otf" id="7_nm0l4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vom5j"]
+atlas = ExtResource("2_swlpu")
+region = Rect2(1024, 13, 617, 1500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hyk8p"]
+atlas = ExtResource("3_nm0l4")
+region = Rect2(0, 4, 564, 1599)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iuonh"]
+atlas = ExtResource("4_bxtry")
+region = Rect2(1538, 1411, 410, 536)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nm0l4"]
+atlas = ExtResource("4_bxtry")
+region = Rect2(516, 1538, 745, 298)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nm0l4"]
+bg_color = Color(0.9137255, 0.2627451, 0.24705882, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bxtry"]
+bg_color = Color(1, 0.8666667, 0.1764706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_75pso"]
+bg_color = Color(0.05490196, 0.81960785, 0.27058825, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cnht7"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="MainMenu" type="Control" unique_id=15328806]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bxtry")
+metadata/_edit_lock_ = true
+
+[node name="Art" type="Control" parent="." unique_id=415625738]
+z_index = -1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_lock_ = true
+
+[node name="Background" type="TextureRect" parent="Art" unique_id=1201169977]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1278.0
+texture = ExtResource("1_hiibk")
+stretch_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="Yellow and Red" type="TextureRect" parent="Art" unique_id=1248482620]
+z_index = 3
+layout_mode = 0
+offset_left = -124.0
+offset_top = 1029.0
+offset_right = 246.56647
+offset_bottom = 1929.8909
+rotation = -1.5707964
+texture = SubResource("AtlasTexture_vom5j")
+expand_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="Blue and Green" type="TextureRect" parent="Art" unique_id=1121638945]
+z_index = 3
+layout_mode = 0
+offset_left = 1093.0
+offset_top = 1029.0
+offset_right = 1421.0422
+offset_bottom = 1959.0343
+rotation = -1.5707964
+texture = SubResource("AtlasTexture_hyk8p")
+expand_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="Platforms" type="Node2D" parent="Art" unique_id=777370342]
+z_index = 3
+position = Vector2(0, -32)
+metadata/_edit_lock_ = true
+
+[node name="GrassPlatform" parent="Art/Platforms" unique_id=1664274589 instance=ExtResource("5_75pso")]
+position = Vector2(79, 1071)
+scale = Vector2(0.25, 0.25)
+metadata/_edit_lock_ = true
+
+[node name="GrassPlatform2" parent="Art/Platforms" unique_id=645621733 instance=ExtResource("5_75pso")]
+position = Vector2(206, 1071)
+scale = Vector2(0.25, 0.25)
+metadata/_edit_lock_ = true
+
+[node name="GrassPlatform3" parent="Art/Platforms" unique_id=1202572274 instance=ExtResource("5_75pso")]
+position = Vector2(333, 1071)
+scale = Vector2(0.25, 0.25)
+metadata/_edit_lock_ = true
+
+[node name="GrassPlatform4" parent="Art/Platforms" unique_id=1968466887 instance=ExtResource("5_75pso")]
+position = Vector2(460, 1071)
+scale = Vector2(0.25, 0.25)
+metadata/_edit_lock_ = true
+
+[node name="GrassPlatform5" parent="Art/Platforms" unique_id=1125651266 instance=ExtResource("5_75pso")]
+position = Vector2(587, 1071)
+scale = Vector2(0.25, 0.25)
+metadata/_edit_lock_ = true
+
+[node name="GrassPlatform6" parent="Art/Platforms" unique_id=981612296 instance=ExtResource("5_75pso")]
+position = Vector2(714, 1071)
+scale = Vector2(0.25, 0.25)
+metadata/_edit_lock_ = true
+
+[node name="GrassPlatform7" parent="Art/Platforms" unique_id=750674973 instance=ExtResource("5_75pso")]
+position = Vector2(841, 1071)
+scale = Vector2(0.25, 0.25)
+metadata/_edit_lock_ = true
+
+[node name="GrassPlatform8" parent="Art/Platforms" unique_id=363088972 instance=ExtResource("5_75pso")]
+position = Vector2(968, 1071)
+scale = Vector2(0.25, 0.25)
+metadata/_edit_lock_ = true
+
+[node name="GrassPlatform9" parent="Art/Platforms" unique_id=497718697 instance=ExtResource("5_75pso")]
+position = Vector2(1095, 1071)
+scale = Vector2(0.25, 0.25)
+metadata/_edit_lock_ = true
+
+[node name="GrassPlatform10" parent="Art/Platforms" unique_id=1463447203 instance=ExtResource("5_75pso")]
+position = Vector2(1222, 1071)
+scale = Vector2(0.25, 0.25)
+metadata/_edit_lock_ = true
+
+[node name="GrassPlatform11" parent="Art/Platforms" unique_id=444888119 instance=ExtResource("5_75pso")]
+position = Vector2(1349, 1071)
+scale = Vector2(0.25, 0.25)
+metadata/_edit_lock_ = true
+
+[node name="GrassPlatform12" parent="Art/Platforms" unique_id=1654899261 instance=ExtResource("5_75pso")]
+position = Vector2(1476, 1071)
+scale = Vector2(0.25, 0.25)
+metadata/_edit_lock_ = true
+
+[node name="GrassPlatform13" parent="Art/Platforms" unique_id=1636275363 instance=ExtResource("5_75pso")]
+position = Vector2(1603, 1071)
+scale = Vector2(0.25, 0.25)
+metadata/_edit_lock_ = true
+
+[node name="GrassPlatform14" parent="Art/Platforms" unique_id=996191424 instance=ExtResource("5_75pso")]
+position = Vector2(1730, 1071)
+scale = Vector2(0.25, 0.25)
+metadata/_edit_lock_ = true
+
+[node name="GrassPlatform15" parent="Art/Platforms" unique_id=803560279 instance=ExtResource("5_75pso")]
+position = Vector2(1857, 1071)
+scale = Vector2(0.25, 0.25)
+metadata/_edit_lock_ = true
+
+[node name="GrassPlatform16" parent="Art/Platforms" unique_id=1369077101 instance=ExtResource("5_75pso")]
+position = Vector2(1984, 1071)
+scale = Vector2(0.25, 0.25)
+metadata/_edit_lock_ = true
+
+[node name="Pink thing" type="Node2D" parent="Art/Platforms" unique_id=270669445]
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Art/Platforms/Pink thing" unique_id=895543377]
+position = Vector2(1035.25, 1144.75)
+scale = Vector2(76.72223, 5.055556)
+texture = ExtResource("6_swlpu")
+region_enabled = true
+region_rect = Rect2(0, 0, 27, 27)
+metadata/_edit_lock_ = true
+
+[node name="ButtonBackground" type="Control" parent="." unique_id=757819368]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="ButtonBackground" unique_id=229277050]
+z_index = -1
+layout_mode = 0
+offset_left = 657.0
+offset_top = 446.87317
+offset_right = 1139.0
+offset_bottom = 1077.0
+texture = SubResource("AtlasTexture_iuonh")
+
+[node name="MenuContainer" type="CenterContainer" parent="." unique_id=1839723948]
+layout_mode = 0
+offset_left = 527.0
+offset_top = 97.0
+offset_right = 1272.0
+offset_bottom = 934.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuContainer" unique_id=170729772]
+layout_mode = 2
+theme_override_constants/separation = 102
+
+[node name="Title" type="TextureRect" parent="MenuContainer/VBoxContainer" unique_id=1613250614]
+layout_mode = 2
+texture = SubResource("AtlasTexture_nm0l4")
+
+[node name="MenuButtons" type="VBoxContainer" parent="MenuContainer/VBoxContainer" unique_id=1964823544]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 29
+
+[node name="CreateLobbyButton" type="Button" parent="MenuContainer/VBoxContainer/MenuButtons" unique_id=1362428317]
+custom_minimum_size = Vector2(300, 150)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_nm0l4")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_nm0l4")
+text = "Create Lobby"
+
+[node name="JoinLobbyButton" type="Button" parent="MenuContainer/VBoxContainer/MenuButtons" unique_id=1244972802]
+custom_minimum_size = Vector2(300, 150)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16206557, 0.1620656, 0.16206557, 1)
+theme_override_fonts/font = ExtResource("7_nm0l4")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_bxtry")
+text = "Join Lobby"
+
+[node name="LocalPlayButton" type="Button" parent="MenuContainer/VBoxContainer/MenuButtons" unique_id=211570324]
+custom_minimum_size = Vector2(300, 65)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_nm0l4")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_75pso")
+text = "Local Play"
+
+[node name="SettingsButton" type="Button" parent="MenuContainer/VBoxContainer/MenuButtons" unique_id=543967544]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_nm0l4")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_cnht7")
+text = "Settings"

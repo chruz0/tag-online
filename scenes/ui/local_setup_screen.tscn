@@ -1,0 +1,345 @@
+[gd_scene format=3 uid="uid://djj17u7fhi1dt"]
+
+[ext_resource type="Script" uid="uid://cimnbj5vpcx8c" path="res://scripts/ui/local_setup_screen.gd" id="1_4v5rt"]
+[ext_resource type="Texture2D" uid="uid://cspxmnn8u6m3o" path="res://assets/tag/tiledbackground5-sheet0.png" id="1_uf8bt"]
+[ext_resource type="FontFile" uid="uid://bp3x5xpwh83wm" path="res://assets/fonts/chubby-font/Chubby-lx7qX.otf" id="2_4pu7o"]
+[ext_resource type="Texture2D" uid="uid://dsc43pj6pm2v2" path="res://assets/tag/shared-0-sheet2.png" id="3_aguix"]
+[ext_resource type="Texture2D" uid="uid://bmr274s8touur" path="res://assets/tag/shared-0-sheet11.png" id="5_k5vph"]
+[ext_resource type="Texture2D" uid="uid://cgws0qeb6k3qd" path="res://assets/tag/shared-0-sheet1.png" id="5_rlmy6"]
+[ext_resource type="Texture2D" uid="uid://dxfhyjo0amx85" path="res://assets/tag/shared-0-sheet10.png" id="6_k5vph"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uf8bt"]
+atlas = ExtResource("3_aguix")
+region = Rect2(0, 2, 1019, 1404)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k5vph"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rlmy6"]
+bg_color = Color(1, 1, 1, 0.34901962)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k5vph"]
+draw_center = false
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_aguix"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2ntn"]
+atlas = ExtResource("5_rlmy6")
+region = Rect2(1024, 2, 1019, 1404)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4pu7o"]
+atlas = ExtResource("5_rlmy6")
+region = Rect2(0, 2, 1019, 1404)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aguix"]
+bg_color = Color(0.9137255, 0.2627451, 0.24705882, 1)
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_k5vph"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b21hp"]
+bg_color = Color(1, 0.8666667, 0.1764706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4v5rt"]
+bg_color = Color(0.05490196, 0.81960785, 0.27058825, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aguix"]
+atlas = ExtResource("5_k5vph")
+region = Rect2(53, 254, 112, 372)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8pjtq"]
+bg_color = Color(1, 1, 1, 0.7647059)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rlmy6"]
+atlas = ExtResource("5_k5vph")
+region = Rect2(770, 642, 112, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k5vph"]
+atlas = ExtResource("6_k5vph")
+region = Rect2(1, 1539, 179, 391)
+
+[node name="LocalSetupScreen" type="Control" unique_id=1241835664]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4v5rt")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1914015002]
+layout_mode = 0
+offset_top = -610.0
+offset_right = 1920.0
+offset_bottom = 1310.0
+texture = ExtResource("1_uf8bt")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=315948126]
+layout_mode = 0
+offset_left = 662.0
+offset_top = 80.0
+offset_right = 1302.0
+offset_bottom = 205.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=991518442]
+layout_mode = 2
+theme_override_constants/separation = 486
+
+[node name="ChooseMapSection" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=908939885]
+layout_mode = 2
+theme_override_constants/separation = 260
+
+[node name="ChooseMapLabel" type="Label" parent="CenterContainer/VBoxContainer/ChooseMapSection" unique_id=1330265579]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_4pu7o")
+theme_override_font_sizes/font_size = 128
+text = "CHOOSE MAP"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer/ChooseMapSection" unique_id=1523541460]
+layout_mode = 2
+
+[node name="GrassWrapper" type="Control" parent="CenterContainer/VBoxContainer/ChooseMapSection/HBoxContainer" unique_id=1828033538]
+layout_mode = 2
+
+[node name="GrassArena" type="TextureRect" parent="CenterContainer/VBoxContainer/ChooseMapSection/HBoxContainer/GrassWrapper" unique_id=1829845161]
+layout_mode = 0
+offset_left = -535.0
+offset_top = 129.0
+offset_right = -176.69666
+offset_bottom = 622.6781
+rotation = -1.5707964
+texture = SubResource("AtlasTexture_uf8bt")
+expand_mode = 1
+
+[node name="GrassMapButton" type="Button" parent="CenterContainer/VBoxContainer/ChooseMapSection/HBoxContainer/GrassWrapper" unique_id=1180709107]
+layout_mode = 0
+offset_left = -540.0
+offset_top = -234.0
+offset_right = -36.0
+offset_bottom = 134.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_k5vph")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rlmy6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_k5vph")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_aguix")
+
+[node name="SnowWrapper" type="Control" parent="CenterContainer/VBoxContainer/ChooseMapSection/HBoxContainer" unique_id=864275415]
+layout_mode = 2
+
+[node name="SnowArena" type="TextureRect" parent="CenterContainer/VBoxContainer/ChooseMapSection/HBoxContainer/SnowWrapper" unique_id=1855355893]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 130.0
+offset_right = 407.30334
+offset_bottom = 623.6781
+rotation = -1.5707964
+texture = SubResource("AtlasTexture_a2ntn")
+expand_mode = 1
+
+[node name="SnowMapButton" type="Button" parent="CenterContainer/VBoxContainer/ChooseMapSection/HBoxContainer/SnowWrapper" unique_id=949902074]
+layout_mode = 0
+offset_left = 44.0
+offset_top = -233.0
+offset_right = 548.0
+offset_bottom = 135.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_k5vph")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rlmy6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_k5vph")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_aguix")
+
+[node name="EgyptWrapper" type="Control" parent="CenterContainer/VBoxContainer/ChooseMapSection/HBoxContainer" unique_id=1851209726]
+layout_mode = 2
+
+[node name="EgyptArena" type="TextureRect" parent="CenterContainer/VBoxContainer/ChooseMapSection/HBoxContainer/EgyptWrapper" unique_id=2057029073]
+layout_mode = 0
+offset_left = 630.0
+offset_top = 127.0
+offset_right = 988.30334
+offset_bottom = 620.6781
+rotation = -1.5707964
+texture = SubResource("AtlasTexture_4pu7o")
+expand_mode = 1
+
+[node name="EgyptMapButton" type="Button" parent="CenterContainer/VBoxContainer/ChooseMapSection/HBoxContainer/EgyptWrapper" unique_id=2143541243]
+layout_mode = 0
+offset_left = 625.0
+offset_top = -235.0
+offset_right = 1129.0
+offset_bottom = 133.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_k5vph")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rlmy6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_k5vph")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_aguix")
+
+[node name="ChoosePlayersSection" type="Control" parent="CenterContainer/VBoxContainer" unique_id=1621296067]
+layout_mode = 2
+
+[node name="ChoosePlayersBox" type="VBoxContainer" parent="CenterContainer/VBoxContainer/ChoosePlayersSection" unique_id=1260492031]
+layout_mode = 1
+offset_left = -96.0
+offset_top = -304.0
+offset_right = 735.0
+offset_bottom = -168.0
+theme_override_constants/separation = 11
+
+[node name="ChoosePlayersLabel" type="Label" parent="CenterContainer/VBoxContainer/ChoosePlayersSection/ChoosePlayersBox" unique_id=1280688892]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_4pu7o")
+theme_override_font_sizes/font_size = 128
+text = "CHOOSE PLAYERS"
+
+[node name="Control" type="Control" parent="CenterContainer/VBoxContainer/ChoosePlayersSection/ChoosePlayersBox" unique_id=1569296911]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer/ChoosePlayersSection/ChoosePlayersBox/Control" unique_id=2118779848]
+layout_mode = 0
+offset_left = -86.0
+offset_top = 8.0
+offset_right = 884.0
+offset_bottom = 108.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 35
+
+[node name="TwoPlayerButton" type="Button" parent="CenterContainer/VBoxContainer/ChoosePlayersSection/ChoosePlayersBox/Control/HBoxContainer" unique_id=1578162514]
+custom_minimum_size = Vector2(300, 100)
+custom_maximum_size = Vector2(300, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_4pu7o")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_aguix")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_k5vph")
+text = "2 PLAYERS"
+
+[node name="ThreePlayerButton" type="Button" parent="CenterContainer/VBoxContainer/ChoosePlayersSection/ChoosePlayersBox/Control/HBoxContainer" unique_id=940696106]
+custom_minimum_size = Vector2(300, 100)
+custom_maximum_size = Vector2(300, 100)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16206557, 0.1620656, 0.16206557, 1)
+theme_override_fonts/font = ExtResource("2_4pu7o")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_b21hp")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_k5vph")
+text = "3 PLAYERS"
+
+[node name="FourPlayerButton" type="Button" parent="CenterContainer/VBoxContainer/ChoosePlayersSection/ChoosePlayersBox/Control/HBoxContainer" unique_id=98264882]
+custom_minimum_size = Vector2(300, 100)
+custom_maximum_size = Vector2(300, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_4pu7o")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_4v5rt")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_k5vph")
+text = "4 PLAYERS"
+
+[node name="BottomButtons" type="Control" parent="CenterContainer/VBoxContainer" unique_id=864088651]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="CenterContainer/VBoxContainer/BottomButtons" unique_id=786528968]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GameSettings" type="TextureRect" parent="CenterContainer/VBoxContainer/BottomButtons/Control" unique_id=1404585017]
+layout_mode = 0
+offset_left = 119.0
+offset_top = -383.0
+offset_right = 231.0
+offset_bottom = -11.0
+rotation = -1.5707964
+texture = SubResource("AtlasTexture_aguix")
+stretch_mode = 2
+
+[node name="GameSettingsButton" type="Button" parent="CenterContainer/VBoxContainer/BottomButtons/Control" unique_id=352133507]
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -16.550001
+anchor_top = -35.924004
+anchor_right = -16.550001
+anchor_bottom = -35.924004
+offset_left = 781.0085
+offset_top = 1053.9602
+offset_right = 892.94586
+offset_bottom = 1425.969
+rotation = -1.5707964
+theme_override_styles/normal = SubResource("StyleBoxEmpty_k5vph")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8pjtq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rlmy6")
+
+[node name="Control2" type="Control" parent="CenterContainer/VBoxContainer/BottomButtons" unique_id=397868009]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Back" type="TextureRect" parent="CenterContainer/VBoxContainer/BottomButtons/Control2" unique_id=387976470]
+layout_mode = 0
+offset_left = -622.0
+offset_top = -495.0
+offset_right = -510.0
+offset_bottom = -383.0
+texture = SubResource("AtlasTexture_rlmy6")
+
+[node name="BackButton" type="Button" parent="CenterContainer/VBoxContainer/BottomButtons/Control2" unique_id=518042668]
+z_index = 1
+layout_mode = 0
+offset_left = -622.0
+offset_top = -495.0
+offset_right = -510.06262
+offset_bottom = -383.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_k5vph")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8pjtq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rlmy6")
+
+[node name="Control3" type="Control" parent="CenterContainer/VBoxContainer/BottomButtons" unique_id=658519799]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Continue" type="TextureRect" parent="CenterContainer/VBoxContainer/BottomButtons/Control3" unique_id=1741794458]
+layout_mode = 0
+offset_left = 1211.0
+offset_top = -383.0
+offset_right = 1323.0
+offset_bottom = -271.0
+rotation = 3.1415927
+texture = SubResource("AtlasTexture_rlmy6")
+
+[node name="ContinueButton" type="Button" parent="CenterContainer/VBoxContainer/BottomButtons/Control3" unique_id=1648801915]
+z_index = 1
+layout_mode = 0
+offset_left = 1099.0
+offset_top = -495.0
+offset_right = 1210.9374
+offset_bottom = -383.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_k5vph")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8pjtq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rlmy6")
+
+[node name="GO!" type="TextureRect" parent="CenterContainer/VBoxContainer/BottomButtons/Control3" unique_id=751797507]
+layout_mode = 0
+offset_left = 841.0
+offset_top = -386.0
+offset_right = 945.33075
+offset_bottom = -158.10432
+rotation = -1.5707964
+texture = SubResource("AtlasTexture_k5vph")
+expand_mode = 1

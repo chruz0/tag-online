@@ -8,6 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://ll55wytv2bye" path="res://scenes/arenas/grass_platform.tscn" id="4_2je12"]
 [ext_resource type="Texture2D" uid="uid://dg8l411ae7bya" path="res://assets/tag/platformup_map1-sheet0.png" id="4_cndpj"]
 [ext_resource type="Script" uid="uid://53vel31okgva" path="res://scripts/arenas/arena_camera.gd" id="5_wy2pp"]
+[ext_resource type="Texture2D" uid="uid://dgp2mli65v61x" path="res://assets/tag/shared-1-sheet1.png" id="6_sb1yn"]
+[ext_resource type="Texture2D" uid="uid://dlwef43b87myc" path="res://assets/tag/tree-sheet2.png" id="7_ic4rn"]
+[ext_resource type="Texture2D" uid="uid://dgdf1bucn0icm" path="res://assets/tag/tree-sheet0.png" id="9_e1qr4"]
+[ext_resource type="PackedScene" uid="uid://h7jtneo4qlgm" path="res://scenes/arenas/box.tscn" id="12_6sgeb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f0y8u"]
 size = Vector2(509, 79.47795)
@@ -24,21 +28,20 @@ distance = 7050.0
 
 [node name="ArenaController" type="Node" parent="." unique_id=2071799735]
 script = ExtResource("1_v5b8t")
-player_count = 4
 
 [node name="TeleporterManager" type="Node" parent="." unique_id=1768474937 node_paths=PackedStringArray("teleporter_locations")]
 script = ExtResource("2_fjsh2")
-teleporter_locations = [NodePath("../TeleporterLocations/Location1"), NodePath("../TeleporterLocations/Location2"), NodePath("../TeleporterLocations/Location3")]
+teleporter_locations = [NodePath("../TeleporterLocations/Location1"), NodePath("../TeleporterLocations/Location2"), NodePath("../TeleporterLocations/Location3"), NodePath("../TeleporterLocations/Location4")]
 
 [node name="Background" parent="." unique_id=1774025002 instance=ExtResource("3_gg6ix")]
-scroll_offset = Vector2(-130, -2024)
+position = Vector2(-2323, -5541)
 
 [node name="TeleporterLocations" type="Node2D" parent="." unique_id=1680749002]
 
 [node name="Location1" type="Node2D" parent="TeleporterLocations" unique_id=104000923]
 
 [node name="PortalA" type="Marker2D" parent="TeleporterLocations/Location1" unique_id=568724686]
-position = Vector2(-3732, 1627)
+position = Vector2(-3731.9995, 1643)
 
 [node name="PortalB" type="Marker2D" parent="TeleporterLocations/Location1" unique_id=247652497]
 position = Vector2(1073, -1281)
@@ -49,7 +52,7 @@ position = Vector2(1073, -1281)
 position = Vector2(-4407, 371)
 
 [node name="PortalB" type="Marker2D" parent="TeleporterLocations/Location2" unique_id=1375219752]
-position = Vector2(3822, -1527)
+position = Vector2(3477, -1272)
 
 [node name="Location3" type="Node2D" parent="TeleporterLocations" unique_id=864900142]
 
@@ -69,6 +72,487 @@ position = Vector2(5781, -544)
 
 [node name="Players" type="Node2D" parent="." unique_id=215388301]
 
+[node name="ArenaCamera" type="Camera2D" parent="." unique_id=1747211578]
+process_callback = 0
+limit_left = -5999
+limit_top = -3499
+limit_right = 7201
+limit_bottom = 2819
+script = ExtResource("5_wy2pp")
+
+[node name="Decor" type="Node2D" parent="." unique_id=567461343]
+
+[node name="trees" type="Node2D" parent="Decor" unique_id=506504247]
+
+[node name="one_branch" type="Sprite2D" parent="Decor/trees" unique_id=1808928181]
+position = Vector2(-4721.0005, 1249)
+rotation = -1.5707964
+scale = Vector2(1.7666746, 1.7666746)
+texture = ExtResource("9_e1qr4")
+region_enabled = true
+region_rect = Rect2(2, 1542, 618, 361)
+
+[node name="one_branch2" type="Sprite2D" parent="Decor/trees" unique_id=1067535859]
+position = Vector2(746, -356.46103)
+rotation = -1.5707964
+scale = Vector2(0.93645185, 0.93645185)
+texture = ExtResource("9_e1qr4")
+region_enabled = true
+region_rect = Rect2(2, 1542, 618, 361)
+
+[node name="no_branch" type="Sprite2D" parent="Decor/trees" unique_id=857044708]
+position = Vector2(-4191, -788)
+rotation = -1.5707964
+scale = Vector2(1.6399686, 1.6399685)
+texture = ExtResource("9_e1qr4")
+region_enabled = true
+region_rect = Rect2(620, 1542, 359, 373)
+
+[node name="no_branch2" type="Sprite2D" parent="Decor/trees" unique_id=134507215]
+position = Vector2(5939, 2322)
+rotation = -1.5707964
+scale = Vector2(1.0853131, 1.085313)
+texture = ExtResource("9_e1qr4")
+region_enabled = true
+region_rect = Rect2(620, 1542, 359, 373)
+
+[node name="two_branch" type="Sprite2D" parent="Decor/trees" unique_id=325037284]
+position = Vector2(4610.75, -12.248352)
+scale = Vector2(1.0856833, 1.0856832)
+texture = ExtResource("9_e1qr4")
+region_enabled = true
+region_rect = Rect2(1542, 566, 461, 566)
+
+[node name="two_branch2" type="Sprite2D" parent="Decor/trees" unique_id=282614385]
+position = Vector2(-160, -1684)
+scale = Vector2(1.7575922, 1.7575921)
+texture = ExtResource("9_e1qr4")
+region_enabled = true
+region_rect = Rect2(1542, 566, 461, 566)
+
+[node name="flowers" type="Node2D" parent="Decor" unique_id=1985078006]
+scale = Vector2(1.5, 1.5)
+
+[node name="lean_yellow" type="Sprite2D" parent="Decor/flowers" unique_id=592583906]
+position = Vector2(930.5834, 260.21957)
+scale = Vector2(1.3359791, 1.3359792)
+texture = ExtResource("6_sb1yn")
+region_enabled = true
+region_rect = Rect2(128, 0, 63, 86)
+
+[node name="lean_yellow2" type="Sprite2D" parent="Decor/flowers" unique_id=946424307]
+position = Vector2(-3361.0835, 252.72745)
+scale = Vector2(1.4947103, 1.4947103)
+texture = ExtResource("6_sb1yn")
+region_enabled = true
+region_rect = Rect2(128, 0, 63, 86)
+
+[node name="lean_pink" type="Sprite2D" parent="Decor/flowers" unique_id=2067694907]
+position = Vector2(312, -835.3333)
+texture = ExtResource("6_sb1yn")
+region_enabled = true
+region_rect = Rect2(192, 0, 63, 86)
+
+[node name="lean_pink3" type="Sprite2D" parent="Decor/flowers" unique_id=921135055]
+position = Vector2(-3073.75, -716.7857)
+scale = Vector2(1.4523809, 1.452381)
+texture = ExtResource("6_sb1yn")
+region_enabled = true
+region_rect = Rect2(192, 0, 63, 86)
+
+[node name="lean_pink2" type="Sprite2D" parent="Decor/flowers" unique_id=575178217]
+position = Vector2(-558, 273.33344)
+texture = ExtResource("6_sb1yn")
+region_enabled = true
+region_rect = Rect2(192, 0, 63, 86)
+
+[node name="stand_yellow" type="Sprite2D" parent="Decor/flowers" unique_id=668831974]
+position = Vector2(2193.3335, 151.33334)
+texture = ExtResource("6_sb1yn")
+region_enabled = true
+region_rect = Rect2(0, 128, 63, 86)
+
+[node name="stand_yellow3" type="Sprite2D" parent="Decor/flowers" unique_id=583017231]
+position = Vector2(3575.9167, 1198.4419)
+scale = Vector2(1.7804207, 1.7804207)
+texture = ExtResource("6_sb1yn")
+region_enabled = true
+region_rect = Rect2(0, 128, 63, 86)
+
+[node name="stand_yellow2" type="Sprite2D" parent="Decor/flowers" unique_id=1859332399]
+position = Vector2(-553.0834, -558.12964)
+scale = Vector2(1.6851856, 1.6851857)
+texture = ExtResource("6_sb1yn")
+region_enabled = true
+region_rect = Rect2(0, 128, 63, 86)
+
+[node name="stand_pink" type="Sprite2D" parent="Decor/flowers" unique_id=489275631]
+position = Vector2(-1318, 734.6667)
+texture = ExtResource("6_sb1yn")
+region_enabled = true
+region_rect = Rect2(64, 128, 63, 86)
+
+[node name="stand_pink2" type="Sprite2D" parent="Decor/flowers" unique_id=1984773604]
+position = Vector2(1691.3334, 1605.3333)
+scale = Vector2(1.7804227, 1.7804227)
+texture = ExtResource("6_sb1yn")
+region_enabled = true
+region_rect = Rect2(64, 128, 63, 86)
+
+[node name="stand_pink3" type="Sprite2D" parent="Decor/flowers" unique_id=520266869]
+position = Vector2(-2035.3331, 1605.3333)
+scale = Vector2(1.7804227, 1.7804227)
+texture = ExtResource("6_sb1yn")
+region_enabled = true
+region_rect = Rect2(64, 128, 63, 86)
+
+[node name="stand_pink4" type="Sprite2D" parent="Decor/flowers" unique_id=780584816]
+position = Vector2(2189.3333, -553.3333)
+scale = Vector2(1.7804227, 1.7804227)
+texture = ExtResource("6_sb1yn")
+region_enabled = true
+region_rect = Rect2(64, 128, 63, 86)
+
+[node name="stand_pink5" type="Sprite2D" parent="Decor/flowers" unique_id=488575209]
+position = Vector2(2189.3333, -553.3333)
+scale = Vector2(1.7804227, 1.7804227)
+texture = ExtResource("6_sb1yn")
+region_enabled = true
+region_rect = Rect2(64, 128, 63, 86)
+
+[node name="bushes" type="Node2D" parent="Decor" unique_id=16066231]
+scale = Vector2(3, 3)
+
+[node name="long_bush" type="Sprite2D" parent="Decor/bushes" unique_id=1152805226]
+position = Vector2(-717, -55.666668)
+texture = ExtResource("7_ic4rn")
+region_enabled = true
+region_rect = Rect2(67, 0, 33, 105)
+
+[node name="long_bush2" type="Sprite2D" parent="Decor/bushes" unique_id=14424631]
+position = Vector2(1097.6666, -426.99997)
+texture = ExtResource("7_ic4rn")
+region_enabled = true
+region_rect = Rect2(67, 0, 33, 105)
+
+[node name="long_bush7" type="Sprite2D" parent="Decor/bushes" unique_id=86275178]
+position = Vector2(2008.3331, -171.66667)
+scale = Vector2(0.6717159, 0.671716)
+texture = ExtResource("7_ic4rn")
+region_enabled = true
+region_rect = Rect2(67, 0, 33, 105)
+
+[node name="long_bush6" type="Sprite2D" parent="Decor/bushes" unique_id=425639839]
+position = Vector2(1333.6666, -456.9167)
+scale = Vector2(1, 1.6079369)
+texture = ExtResource("7_ic4rn")
+region_enabled = true
+region_rect = Rect2(67, 0, 33, 105)
+
+[node name="long_bush5" type="Sprite2D" parent="Decor/bushes" unique_id=257074597]
+position = Vector2(1210.3333, -501.4167)
+scale = Vector2(1, 2.3539681)
+texture = ExtResource("7_ic4rn")
+region_enabled = true
+region_rect = Rect2(67, 0, 33, 105)
+
+[node name="long_bush4" type="Sprite2D" parent="Decor/bushes" unique_id=306464170]
+position = Vector2(1028.6666, -475.75)
+scale = Vector2(1, 1.8714288)
+texture = ExtResource("7_ic4rn")
+region_enabled = true
+region_rect = Rect2(67, 0, 33, 105)
+
+[node name="long_bush8" type="Sprite2D" parent="Decor/bushes" unique_id=1944152353]
+position = Vector2(-1737.4167, 772.3334)
+scale = Vector2(2.530303, 1.8714288)
+texture = ExtResource("7_ic4rn")
+region_enabled = true
+region_rect = Rect2(67, 0, 33, 105)
+
+[node name="long_bush9" type="Sprite2D" parent="Decor/bushes" unique_id=795703777]
+position = Vector2(-1635.0001, 801.00006)
+scale = Vector2(2.530303, 1.8714288)
+texture = ExtResource("7_ic4rn")
+region_enabled = true
+region_rect = Rect2(67, 0, 33, 105)
+
+[node name="long_bush10" type="Sprite2D" parent="Decor/bushes" unique_id=674359478]
+position = Vector2(-1522.6666, 776.6667)
+scale = Vector2(2.530303, 1.8714288)
+texture = ExtResource("7_ic4rn")
+region_enabled = true
+region_rect = Rect2(67, 0, 33, 105)
+
+[node name="long_bush11" type="Sprite2D" parent="Decor/bushes" unique_id=293117961]
+position = Vector2(-1412.3333, 802.6667)
+scale = Vector2(2.530303, 1.8714288)
+texture = ExtResource("7_ic4rn")
+region_enabled = true
+region_rect = Rect2(67, 0, 33, 105)
+
+[node name="long_bush3" type="Sprite2D" parent="Decor/bushes" unique_id=1843086100]
+position = Vector2(1278, 604.6667)
+scale = Vector2(1.0555553, 1.0555553)
+texture = ExtResource("7_ic4rn")
+region_enabled = true
+region_rect = Rect2(67, 0, 33, 105)
+
+[node name="fat_bush" type="Sprite2D" parent="Decor/bushes" unique_id=315520286]
+position = Vector2(-1284.3334, 128.33334)
+rotation = -1.5707964
+texture = ExtResource("7_ic4rn")
+region_enabled = true
+region_rect = Rect2(0, 0, 66, 130)
+
+[node name="fat_bush2" type="Sprite2D" parent="Decor/bushes" unique_id=396613855]
+position = Vector2(346, 137.33333)
+rotation = -1.5707964
+scale = Vector2(0.69074637, 0.69074637)
+texture = ExtResource("7_ic4rn")
+region_enabled = true
+region_rect = Rect2(0, 0, 66, 130)
+
+[node name="fat_bush3" type="Sprite2D" parent="Decor/bushes" unique_id=1193481025]
+position = Vector2(-1738.8752, -346.81195)
+rotation = -1.5707964
+scale = Vector2(0.52343225, 0.52343225)
+texture = ExtResource("7_ic4rn")
+region_enabled = true
+region_rect = Rect2(0, 0, 66, 130)
+
+[node name="fat_bush4" type="Sprite2D" parent="Decor/bushes" unique_id=1040958320]
+position = Vector2(658.3333, -267)
+rotation = -1.5707964
+scale = Vector2(0.69074637, 0.69074637)
+texture = ExtResource("7_ic4rn")
+region_enabled = true
+region_rect = Rect2(0, 0, 66, 130)
+
+[node name="Node2D" type="Node2D" parent="Decor/bushes" unique_id=1821611010]
+
+[node name="Platforms" type="Node2D" parent="." unique_id=894097505]
+
+[node name="GrassPlatform" parent="Platforms" unique_id=264925338 instance=ExtResource("4_2je12")]
+position = Vector2(0, -51)
+
+[node name="GrassPlatform3" parent="Platforms" unique_id=524948626 instance=ExtResource("4_2je12")]
+position = Vector2(-509, -51)
+
+[node name="GrassPlatform5" parent="Platforms" unique_id=869419613 instance=ExtResource("4_2je12")]
+position = Vector2(-1018, -51)
+
+[node name="GrassPlatform38" parent="Platforms" unique_id=368331341 instance=ExtResource("4_2je12")]
+position = Vector2(-1018, -699)
+
+[node name="GrassPlatform39" parent="Platforms" unique_id=26908254 instance=ExtResource("4_2je12")]
+position = Vector2(-1250, -699)
+
+[node name="GrassPlatform40" parent="Platforms" unique_id=1117493050 instance=ExtResource("4_2je12")]
+position = Vector2(-545, -699)
+
+[node name="GrassPlatform41" parent="Platforms" unique_id=2135168848 instance=ExtResource("4_2je12")]
+position = Vector2(-331, -699)
+
+[node name="GrassPlatform45" parent="Platforms" unique_id=1995021648 instance=ExtResource("4_2je12")]
+position = Vector2(1471, -699)
+
+[node name="GrassPlatform46" parent="Platforms" unique_id=366967978 instance=ExtResource("4_2je12")]
+position = Vector2(1976, -699)
+
+[node name="GrassPlatform47" parent="Platforms" unique_id=1383098634 instance=ExtResource("4_2je12")]
+position = Vector2(2479, -699)
+
+[node name="GrassPlatform48" parent="Platforms" unique_id=2005153251 instance=ExtResource("4_2je12")]
+position = Vector2(2976, -699)
+
+[node name="GrassPlatform51" parent="Platforms" unique_id=2137003896 instance=ExtResource("4_2je12")]
+position = Vector2(3350, -1149.9999)
+
+[node name="GrassPlatform52" parent="Platforms" unique_id=1147047143 instance=ExtResource("4_2je12")]
+position = Vector2(3847, -1149.9999)
+
+[node name="GrassPlatform53" parent="Platforms" unique_id=992885182 instance=ExtResource("4_2je12")]
+position = Vector2(4352, -1149.9999)
+
+[node name="GrassPlatform54" parent="Platforms" unique_id=1127729968 instance=ExtResource("4_2je12")]
+position = Vector2(4559, -1149.9999)
+
+[node name="GrassPlatform49" parent="Platforms" unique_id=665236872 instance=ExtResource("4_2je12")]
+position = Vector2(3477, -699)
+
+[node name="GrassPlatform42" parent="Platforms" unique_id=2033433541 instance=ExtResource("4_2je12")]
+position = Vector2(61, -1158)
+
+[node name="GrassPlatform43" parent="Platforms" unique_id=1394760962 instance=ExtResource("4_2je12")]
+position = Vector2(572, -1158)
+
+[node name="GrassPlatform44" parent="Platforms" unique_id=492434150 instance=ExtResource("4_2je12")]
+position = Vector2(1075, -1158)
+
+[node name="GrassPlatform17" parent="Platforms" unique_id=1073155639 instance=ExtResource("4_2je12")]
+position = Vector2(-1908, -51)
+
+[node name="GrassPlatform18" parent="Platforms" unique_id=1589036881 instance=ExtResource("4_2je12")]
+position = Vector2(-2417, -51)
+
+[node name="GrassPlatform19" parent="Platforms" unique_id=603925032 instance=ExtResource("4_2je12")]
+position = Vector2(-2926, -51)
+
+[node name="GrassPlatform31" parent="Platforms" unique_id=1510847664 instance=ExtResource("4_2je12")]
+position = Vector2(-1919, 1202)
+
+[node name="GrassPlatform35" parent="Platforms" unique_id=725944101 instance=ExtResource("4_2je12")]
+position = Vector2(-1448, 1386)
+rotation = 0.61086524
+
+[node name="GrassPlatform36" parent="Platforms" unique_id=2077322279 instance=ExtResource("4_2je12")]
+position = Vector2(-1037, 1675)
+rotation = 0.61086524
+
+[node name="GrassPlatform37" parent="Platforms" unique_id=1133402250 instance=ExtResource("4_2je12")]
+position = Vector2(-617, 1969)
+rotation = 0.61086524
+
+[node name="GrassPlatform50" parent="Platforms" unique_id=188358165 instance=ExtResource("4_2je12")]
+position = Vector2(5060, -998.9994)
+rotation = 0.48637542
+
+[node name="GrassPlatform32" parent="Platforms" unique_id=1898551703 instance=ExtResource("4_2je12")]
+position = Vector2(-2428, 1202)
+
+[node name="GrassPlatform33" parent="Platforms" unique_id=514914208 instance=ExtResource("4_2je12")]
+position = Vector2(-2937, 1202)
+
+[node name="GrassPlatform25" parent="Platforms" unique_id=1231273381 instance=ExtResource("4_2je12")]
+position = Vector2(-4834, -51)
+
+[node name="GrassPlatform26" parent="Platforms" unique_id=454498836 instance=ExtResource("4_2je12")]
+position = Vector2(-4147, -458)
+
+[node name="GrassPlatform2" parent="Platforms" unique_id=1252522730 instance=ExtResource("4_2je12")]
+position = Vector2(509, -51)
+
+[node name="GrassPlatform4" parent="Platforms" unique_id=1574433153 instance=ExtResource("4_2je12")]
+position = Vector2(949, -51)
+
+[node name="GrassPlatform12" parent="Platforms" unique_id=280659444 instance=ExtResource("4_2je12")]
+position = Vector2(1195, -51)
+
+[node name="GrassPlatform55" parent="Platforms" unique_id=1283016936 instance=ExtResource("4_2je12")]
+position = Vector2(3271, 322)
+
+[node name="GrassPlatform56" parent="Platforms" unique_id=608070373 instance=ExtResource("4_2je12")]
+position = Vector2(3776, 322)
+
+[node name="GrassPlatform57" parent="Platforms" unique_id=31638315 instance=ExtResource("4_2je12")]
+position = Vector2(4287, 322)
+
+[node name="GrassPlatform58" parent="Platforms" unique_id=91392047 instance=ExtResource("4_2je12")]
+position = Vector2(4792, 322)
+
+[node name="GrassPlatform59" parent="Platforms" unique_id=1896541294 instance=ExtResource("4_2je12")]
+position = Vector2(5281, 322)
+
+[node name="GrassPlatform60" parent="Platforms" unique_id=1143212495 instance=ExtResource("4_2je12")]
+position = Vector2(5972, -427)
+
+[node name="GrassPlatform61" parent="Platforms" unique_id=651840546 instance=ExtResource("4_2je12")]
+position = Vector2(3236, 1178)
+
+[node name="GrassPlatform62" parent="Platforms" unique_id=2102010504 instance=ExtResource("4_2je12")]
+position = Vector2(3742, 1178)
+
+[node name="GrassPlatform63" parent="Platforms" unique_id=597222927 instance=ExtResource("4_2je12")]
+position = Vector2(4249, 1178)
+
+[node name="GrassPlatform64" parent="Platforms" unique_id=1949634520 instance=ExtResource("4_2je12")]
+position = Vector2(4560, 1178)
+
+[node name="GrassPlatform65" parent="Platforms" unique_id=1408427893 instance=ExtResource("4_2je12")]
+position = Vector2(4560, 1941)
+
+[node name="GrassPlatform66" parent="Platforms" unique_id=2040823450 instance=ExtResource("4_2je12")]
+position = Vector2(4063, 1941)
+
+[node name="GrassPlatform67" parent="Platforms" unique_id=2141753469 instance=ExtResource("4_2je12")]
+position = Vector2(3566, 1941)
+
+[node name="GrassPlatform68" parent="Platforms" unique_id=1268554042 instance=ExtResource("4_2je12")]
+position = Vector2(3069, 1941)
+
+[node name="GrassPlatform69" parent="Platforms" unique_id=333099507 instance=ExtResource("4_2je12")]
+position = Vector2(2585, 1941)
+
+[node name="GrassPlatform70" parent="Platforms" unique_id=1208894544 instance=ExtResource("4_2je12")]
+position = Vector2(4998, 1941)
+
+[node name="GrassPlatform71" parent="Platforms" unique_id=1933111897 instance=ExtResource("4_2je12")]
+position = Vector2(5423, 1941)
+
+[node name="GrassPlatform72" parent="Platforms" unique_id=1376883048 instance=ExtResource("4_2je12")]
+position = Vector2(5875, 1941)
+
+[node name="GrassPlatform6" parent="Platforms" unique_id=765238180 instance=ExtResource("4_2je12")]
+position = Vector2(-297, 506)
+
+[node name="GrassPlatform7" parent="Platforms" unique_id=1557651585 instance=ExtResource("4_2je12")]
+position = Vector2(-806, 506)
+
+[node name="GrassPlatform8" parent="Platforms" unique_id=1628983263 instance=ExtResource("4_2je12")]
+position = Vector2(-1315, 506)
+
+[node name="GrassPlatform9" parent="Platforms" unique_id=1121656624 instance=ExtResource("4_2je12")]
+position = Vector2(212, 506)
+
+[node name="GrassPlatform10" parent="Platforms" unique_id=1253927017 instance=ExtResource("4_2je12")]
+position = Vector2(721, 506)
+
+[node name="GrassPlatform20" parent="Platforms" unique_id=367491038 instance=ExtResource("4_2je12")]
+position = Vector2(-4010, 506)
+
+[node name="GrassPlatform21" parent="Platforms" unique_id=1331127116 instance=ExtResource("4_2je12")]
+position = Vector2(-4519, 506)
+
+[node name="GrassPlatform29" parent="Platforms" unique_id=1828068578 instance=ExtResource("4_2je12")]
+position = Vector2(-4535.9995, 1831)
+
+[node name="GrassPlatform30" parent="Platforms" unique_id=723205468 instance=ExtResource("4_2je12")]
+position = Vector2(-4135.9995, 1831)
+
+[node name="GrassPlatform34" parent="Platforms" unique_id=1198472829 instance=ExtResource("4_2je12")]
+position = Vector2(-3699.9995, 1831)
+
+[node name="GrassPlatform22" parent="Platforms" unique_id=279143318 instance=ExtResource("4_2je12")]
+position = Vector2(-5028, 506)
+
+[node name="GrassPlatform27" parent="Platforms" unique_id=2043635591 instance=ExtResource("4_2je12")]
+position = Vector2(-5028, -953)
+
+[node name="GrassPlatform28" parent="Platforms" unique_id=145462691 instance=ExtResource("4_2je12")]
+position = Vector2(-4791, -953)
+
+[node name="GrassPlatform23" parent="Platforms" unique_id=1254105277 instance=ExtResource("4_2je12")]
+position = Vector2(-3501, 506)
+
+[node name="GrassPlatform24" parent="Platforms" unique_id=73056102 instance=ExtResource("4_2je12")]
+position = Vector2(-2992, 506)
+
+[node name="GrassPlatform14" parent="Platforms" unique_id=1030329626 instance=ExtResource("4_2je12")]
+position = Vector2(615, 848)
+
+[node name="GrassPlatform15" parent="Platforms" unique_id=24356309 instance=ExtResource("4_2je12")]
+position = Vector2(1124, 848)
+
+[node name="GrassPlatform16" parent="Platforms" unique_id=281152780 instance=ExtResource("4_2je12")]
+position = Vector2(1633, 848)
+
+[node name="GrassPlatform11" parent="Platforms" unique_id=2069158596 instance=ExtResource("4_2je12")]
+position = Vector2(1230, 506)
+
+[node name="GrassPlatform13" parent="Platforms" unique_id=411995855 instance=ExtResource("4_2je12")]
+position = Vector2(1458, 506)
+
 [node name="Base" type="StaticBody2D" parent="." unique_id=156425645]
 position = Vector2(-13, 1935)
 collision_layer = 2
@@ -81,6 +565,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 26.672638, 26.741581)
 
 [node name="Base Platforms" type="Node2D" parent="Base" unique_id=1070871586]
+position = Vector2(0, -16)
 
 [node name="GrassPlatform73" type="StaticBody2D" parent="Base/Base Platforms" unique_id=1664274589]
 position = Vector2(-4188, 628)
@@ -733,7 +1218,7 @@ region_rect = Rect2(0, 0, 26.672638, 26.741581)
 
 [node name="Wall2" type="StaticBody2D" parent="." unique_id=1135299206]
 position = Vector2(14292, 2049)
-rotation = -3.1415927
+rotation = 3.1415925
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wall2" unique_id=276753175]
@@ -747,237 +1232,18 @@ texture = ExtResource("3_svaod")
 region_enabled = true
 region_rect = Rect2(0, 0, 26.672638, 26.741581)
 
-[node name="ArenaCamera" type="Camera2D" parent="." unique_id=1747211578]
-process_callback = 0
-limit_left = -5999
-limit_top = -3499
-limit_right = 7201
-limit_bottom = 3301
-script = ExtResource("5_wy2pp")
-
-[node name="Platforms" type="Node2D" parent="." unique_id=894097505]
-
-[node name="GrassPlatform" parent="Platforms" unique_id=264925338 instance=ExtResource("4_2je12")]
-position = Vector2(0, -51)
-
-[node name="GrassPlatform3" parent="Platforms" unique_id=524948626 instance=ExtResource("4_2je12")]
-position = Vector2(-509, -51)
-
-[node name="GrassPlatform5" parent="Platforms" unique_id=869419613 instance=ExtResource("4_2je12")]
-position = Vector2(-1018, -51)
-
-[node name="GrassPlatform38" parent="Platforms" unique_id=368331341 instance=ExtResource("4_2je12")]
-position = Vector2(-1018, -699)
-
-[node name="GrassPlatform39" parent="Platforms" unique_id=26908254 instance=ExtResource("4_2je12")]
-position = Vector2(-1250, -699)
-
-[node name="GrassPlatform40" parent="Platforms" unique_id=1117493050 instance=ExtResource("4_2je12")]
-position = Vector2(-545, -699)
-
-[node name="GrassPlatform41" parent="Platforms" unique_id=2135168848 instance=ExtResource("4_2je12")]
-position = Vector2(-331, -699)
-
-[node name="GrassPlatform45" parent="Platforms" unique_id=1995021648 instance=ExtResource("4_2je12")]
-position = Vector2(1471, -699)
-
-[node name="GrassPlatform46" parent="Platforms" unique_id=366967978 instance=ExtResource("4_2je12")]
-position = Vector2(1976, -699)
-
-[node name="GrassPlatform47" parent="Platforms" unique_id=1383098634 instance=ExtResource("4_2je12")]
-position = Vector2(2479, -699)
-
-[node name="GrassPlatform48" parent="Platforms" unique_id=2005153251 instance=ExtResource("4_2je12")]
-position = Vector2(2976, -699)
-
-[node name="GrassPlatform51" parent="Platforms" unique_id=2137003896 instance=ExtResource("4_2je12")]
-position = Vector2(3350, -1399)
-
-[node name="GrassPlatform52" parent="Platforms" unique_id=1147047143 instance=ExtResource("4_2je12")]
-position = Vector2(3847, -1399)
-
-[node name="GrassPlatform53" parent="Platforms" unique_id=992885182 instance=ExtResource("4_2je12")]
-position = Vector2(4352, -1399)
-
-[node name="GrassPlatform54" parent="Platforms" unique_id=1127729968 instance=ExtResource("4_2je12")]
-position = Vector2(4559, -1399)
-
-[node name="GrassPlatform49" parent="Platforms" unique_id=665236872 instance=ExtResource("4_2je12")]
-position = Vector2(3477, -699)
-
-[node name="GrassPlatform42" parent="Platforms" unique_id=2033433541 instance=ExtResource("4_2je12")]
-position = Vector2(61, -1158)
-
-[node name="GrassPlatform43" parent="Platforms" unique_id=1394760962 instance=ExtResource("4_2je12")]
-position = Vector2(572, -1158)
-
-[node name="GrassPlatform44" parent="Platforms" unique_id=492434150 instance=ExtResource("4_2je12")]
-position = Vector2(1075, -1158)
-
-[node name="GrassPlatform17" parent="Platforms" unique_id=1073155639 instance=ExtResource("4_2je12")]
-position = Vector2(-1908, -51)
-
-[node name="GrassPlatform18" parent="Platforms" unique_id=1589036881 instance=ExtResource("4_2je12")]
-position = Vector2(-2417, -51)
-
-[node name="GrassPlatform19" parent="Platforms" unique_id=603925032 instance=ExtResource("4_2je12")]
-position = Vector2(-2926, -51)
-
-[node name="GrassPlatform31" parent="Platforms" unique_id=1510847664 instance=ExtResource("4_2je12")]
-position = Vector2(-1919, 1202)
-
-[node name="GrassPlatform35" parent="Platforms" unique_id=725944101 instance=ExtResource("4_2je12")]
-position = Vector2(-1432, 1409)
-rotation = 0.61086524
-
-[node name="GrassPlatform36" parent="Platforms" unique_id=2077322279 instance=ExtResource("4_2je12")]
-position = Vector2(-1021.0001, 1698)
-rotation = 0.61086524
-
-[node name="GrassPlatform37" parent="Platforms" unique_id=1133402250 instance=ExtResource("4_2je12")]
-position = Vector2(-601, 1992.0001)
-rotation = 0.61086524
-
-[node name="GrassPlatform50" parent="Platforms" unique_id=188358165 instance=ExtResource("4_2je12")]
-position = Vector2(5060, -1247.9995)
-rotation = 0.48637542
-
-[node name="GrassPlatform32" parent="Platforms" unique_id=1898551703 instance=ExtResource("4_2je12")]
-position = Vector2(-2428, 1202)
-
-[node name="GrassPlatform33" parent="Platforms" unique_id=514914208 instance=ExtResource("4_2je12")]
-position = Vector2(-2937, 1202)
-
-[node name="GrassPlatform25" parent="Platforms" unique_id=1231273381 instance=ExtResource("4_2je12")]
-position = Vector2(-4834, -51)
-
-[node name="GrassPlatform26" parent="Platforms" unique_id=454498836 instance=ExtResource("4_2je12")]
-position = Vector2(-4147, -458)
-
-[node name="GrassPlatform2" parent="Platforms" unique_id=1252522730 instance=ExtResource("4_2je12")]
-position = Vector2(509, -51)
-
-[node name="GrassPlatform4" parent="Platforms" unique_id=1574433153 instance=ExtResource("4_2je12")]
-position = Vector2(949, -51)
-
-[node name="GrassPlatform12" parent="Platforms" unique_id=280659444 instance=ExtResource("4_2je12")]
-position = Vector2(1195, -51)
-
-[node name="GrassPlatform55" parent="Platforms" unique_id=1283016936 instance=ExtResource("4_2je12")]
-position = Vector2(3271, 322)
-
-[node name="GrassPlatform56" parent="Platforms" unique_id=608070373 instance=ExtResource("4_2je12")]
-position = Vector2(3776, 322)
-
-[node name="GrassPlatform57" parent="Platforms" unique_id=31638315 instance=ExtResource("4_2je12")]
-position = Vector2(4287, 322)
-
-[node name="GrassPlatform58" parent="Platforms" unique_id=91392047 instance=ExtResource("4_2je12")]
-position = Vector2(4792, 322)
-
-[node name="GrassPlatform59" parent="Platforms" unique_id=1896541294 instance=ExtResource("4_2je12")]
-position = Vector2(5281, 322)
-
-[node name="GrassPlatform60" parent="Platforms" unique_id=1143212495 instance=ExtResource("4_2je12")]
-position = Vector2(5972, -427)
-
-[node name="GrassPlatform61" parent="Platforms" unique_id=651840546 instance=ExtResource("4_2je12")]
-position = Vector2(3236, 1131)
-
-[node name="GrassPlatform62" parent="Platforms" unique_id=2102010504 instance=ExtResource("4_2je12")]
-position = Vector2(3742, 1131)
-
-[node name="GrassPlatform63" parent="Platforms" unique_id=597222927 instance=ExtResource("4_2je12")]
-position = Vector2(4249, 1131)
-
-[node name="GrassPlatform64" parent="Platforms" unique_id=1949634520 instance=ExtResource("4_2je12")]
-position = Vector2(4560, 1131)
-
-[node name="GrassPlatform65" parent="Platforms" unique_id=1408427893 instance=ExtResource("4_2je12")]
-position = Vector2(4560, 1941)
-
-[node name="GrassPlatform66" parent="Platforms" unique_id=2040823450 instance=ExtResource("4_2je12")]
-position = Vector2(4063, 1941)
-
-[node name="GrassPlatform67" parent="Platforms" unique_id=2141753469 instance=ExtResource("4_2je12")]
-position = Vector2(3566, 1941)
-
-[node name="GrassPlatform68" parent="Platforms" unique_id=1268554042 instance=ExtResource("4_2je12")]
-position = Vector2(3069, 1941)
-
-[node name="GrassPlatform69" parent="Platforms" unique_id=333099507 instance=ExtResource("4_2je12")]
-position = Vector2(2585, 1941)
-
-[node name="GrassPlatform70" parent="Platforms" unique_id=1208894544 instance=ExtResource("4_2je12")]
-position = Vector2(4998, 1941)
-
-[node name="GrassPlatform71" parent="Platforms" unique_id=1933111897 instance=ExtResource("4_2je12")]
-position = Vector2(5423, 1941)
-
-[node name="GrassPlatform72" parent="Platforms" unique_id=1376883048 instance=ExtResource("4_2je12")]
-position = Vector2(5875, 1941)
-
-[node name="GrassPlatform6" parent="Platforms" unique_id=765238180 instance=ExtResource("4_2je12")]
-position = Vector2(-297, 506)
-
-[node name="GrassPlatform7" parent="Platforms" unique_id=1557651585 instance=ExtResource("4_2je12")]
-position = Vector2(-806, 506)
-
-[node name="GrassPlatform8" parent="Platforms" unique_id=1628983263 instance=ExtResource("4_2je12")]
-position = Vector2(-1315, 506)
-
-[node name="GrassPlatform9" parent="Platforms" unique_id=1121656624 instance=ExtResource("4_2je12")]
-position = Vector2(212, 506)
-
-[node name="GrassPlatform10" parent="Platforms" unique_id=1253927017 instance=ExtResource("4_2je12")]
-position = Vector2(721, 506)
-
-[node name="GrassPlatform20" parent="Platforms" unique_id=367491038 instance=ExtResource("4_2je12")]
-position = Vector2(-4010, 506)
-
-[node name="GrassPlatform21" parent="Platforms" unique_id=1331127116 instance=ExtResource("4_2je12")]
-position = Vector2(-4519, 506)
-
-[node name="GrassPlatform29" parent="Platforms" unique_id=1828068578 instance=ExtResource("4_2je12")]
-position = Vector2(-4536, 1815)
-
-[node name="GrassPlatform30" parent="Platforms" unique_id=723205468 instance=ExtResource("4_2je12")]
-position = Vector2(-4023, 1815)
-
-[node name="GrassPlatform34" parent="Platforms" unique_id=1198472829 instance=ExtResource("4_2je12")]
-position = Vector2(-3700, 1815)
-
-[node name="GrassPlatform22" parent="Platforms" unique_id=279143318 instance=ExtResource("4_2je12")]
-position = Vector2(-5028, 506)
-
-[node name="GrassPlatform27" parent="Platforms" unique_id=2043635591 instance=ExtResource("4_2je12")]
-position = Vector2(-5028, -953)
-
-[node name="GrassPlatform28" parent="Platforms" unique_id=145462691 instance=ExtResource("4_2je12")]
-position = Vector2(-4791, -953)
-
-[node name="GrassPlatform23" parent="Platforms" unique_id=1254105277 instance=ExtResource("4_2je12")]
-position = Vector2(-3501, 506)
-
-[node name="GrassPlatform24" parent="Platforms" unique_id=73056102 instance=ExtResource("4_2je12")]
-position = Vector2(-2992, 506)
-
-[node name="GrassPlatform14" parent="Platforms" unique_id=1030329626 instance=ExtResource("4_2je12")]
-position = Vector2(615, 848)
-
-[node name="GrassPlatform15" parent="Platforms" unique_id=24356309 instance=ExtResource("4_2je12")]
-position = Vector2(1124, 848)
-
-[node name="GrassPlatform16" parent="Platforms" unique_id=281152780 instance=ExtResource("4_2je12")]
-position = Vector2(1633, 848)
-
-[node name="GrassPlatform11" parent="Platforms" unique_id=2069158596 instance=ExtResource("4_2je12")]
-position = Vector2(1230, 506)
-
-[node name="GrassPlatform13" parent="Platforms" unique_id=411995855 instance=ExtResource("4_2je12")]
-position = Vector2(1458, 506)
-
 [node name="BouncePads" type="Node2D" parent="." unique_id=860445215]
 
 [node name="BouncePad" parent="BouncePads" unique_id=1581290900 instance=ExtResource("2_38qi8")]
-position = Vector2(6332, 2432)
+position = Vector2(6394, 2439)
+
+[node name="Boxes" type="Node2D" parent="." unique_id=1833984413]
+
+[node name="Box" parent="Boxes" unique_id=26350824 instance=ExtResource("12_6sgeb")]
+position = Vector2(5407, 218)
+
+[node name="Box2" parent="Boxes" unique_id=578876064 instance=ExtResource("12_6sgeb")]
+position = Vector2(5407, 88)
+
+[node name="Box3" parent="Boxes" unique_id=1379467550 instance=ExtResource("12_6sgeb")]
+position = Vector2(5277, 218)

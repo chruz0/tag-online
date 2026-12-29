@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cjjpdbr3f5u7g" path="res://scripts/game_manager.gd" id="1_e64el"]
 [ext_resource type="PackedScene" uid="uid://boabolfsfum7s" path="res://scenes/ui/match_hud.tscn" id="2_ma5rq"]
+[ext_resource type="AudioStream" uid="uid://ctnc80ahxdl35" path="res://assets/audio/fon.mp3" id="3_e3dby"]
 
 [node name="Game" type="Node2D" unique_id=910799498]
 
@@ -17,3 +18,8 @@ one_shot = true
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=821384450]
 
 [node name="MatchHUD" parent="CanvasLayer" unique_id=1003061282 instance=ExtResource("2_ma5rq")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=40299189]
+stream = ExtResource("3_e3dby")
+volume_db = -45.0
+autoplay = true
